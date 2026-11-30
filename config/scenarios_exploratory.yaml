@@ -1,0 +1,12 @@
+# EXPLORATORY scenarios. Nothing here is approved and nothing here feeds config/parameters.yaml.
+# Every output of these scenarios is labelled "exploratory_not_approved".
+# The stage stays blocked until 'common' is filled in by the author (no silent defaults).
+status: exploratory_not_approved
+common:
+  service_window: null        # e.g. {service_date: "YYYY-MM-DD", start: "HH:MM:SS", end: "HH:MM:SS"}
+  frequency_role: null        # e.g. {min_departures_per_stop: 1}
+scenarios:                    # candidate thresholds listed in the methodology, not decisions
+  - {id: candidate_400, served_threshold_m: 400, distance_boundary: inclusive}
+  - {id: candidate_500, served_threshold_m: 500, distance_boundary: inclusive}
+  - {id: candidate_800, served_threshold_m: 800, distance_boundary: inclusive}
+  - {id: candidate_1000, served_threshold_m: 1000, distance_boundary: inclusive}
