@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>São Paulo Transit Desert Mapper — FabiWay</title>
+<!-- Self-contained: no external script, font, image, audio or request. Open this file directly in a browser. -->
+<style>
+:root{--bg:#07141a;--bg2:#0b1d26;--panel:#0f2630;--ink:#e6f4f2;--muted:#9bb8b6;--accent:#2dd4bf;--accent2:#5eead4;--glow:rgba(45,212,191,.28);--warn:#fbbf24;--line:#1d3b46;--hud:rgba(8,22,29,.9)}
+html[data-theme="light"]{--bg:#f4fbfa;--bg2:#e6f5f3;--panel:#ffffff;--ink:#0c2a2e;--muted:#3f6366;--accent:#0f766e;--accent2:#0d9488;--glow:rgba(15,118,110,.22);--warn:#92400e;--line:#bcd9d6;--hud:rgba(255,255,255,.92)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),var(--bg));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.deck{height:100%}
+.stage{height:100%;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:9vh 7vw 14vh;display:none;overflow:auto;transition:right .35s}
+.slide.active{display:block;animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.panel-open .slide{right:min(400px,92vw)}
+h1{font-size:clamp(1.8rem,4.4vw,3.2rem);margin:.2em 0 .3em;line-height:1.1}
+h2{font-size:clamp(1.4rem,3.2vw,2.3rem);margin:.1em 0 .5em;color:var(--accent)}
+p,li{font-size:clamp(1rem,2vw,1.45rem)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+.kicker{color:var(--muted);font-size:clamp(.85rem,1.4vw,1.05rem);text-transform:uppercase;letter-spacing:.08em}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.1em .7em;font-size:.8em;color:var(--muted);margin-right:.4em}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:clamp(.85rem,1.6vw,1.2rem)}
+th,td{border:1px solid var(--line);padding:.45em .7em;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1em 1.2em;margin:.6em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.phase{color:var(--muted);font-size:clamp(.75rem,1.2vw,.95rem);text-transform:uppercase;letter-spacing:.08em;margin:0 0 .2em}
+.st{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:.05em .55em;font-size:.8em;font-weight:600;white-space:nowrap}
+.st::before{margin-right:.35em}
+.st-v{color:var(--accent);border-color:var(--accent)}.st-v::before{content:"\2713"}
+.st-e{color:var(--warn);border-color:var(--warn)}.st-e::before{content:"\007E"}
+.st-x{color:var(--warn);border-color:var(--warn)}.st-x::before{content:"\2197"}
+.st-p{color:var(--muted)}.st-p::before{content:"\23F3"}
+.notice{border-left:4px solid var(--warn);padding:.4em .9em;color:var(--muted);font-size:clamp(.85rem,1.5vw,1.1rem)}
+[data-lang="en"] [lang="pt"],[data-lang="pt"] [lang="en"]{display:none!important}
+.hero{position:absolute;right:5vw;bottom:15vh;width:min(38vw,520px);opacity:.9;pointer-events:none}
+.hero .route{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 10;animation:flow 3.2s linear infinite}
+.hero .stop{fill:var(--accent2);animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.hero .stop.s2{animation-delay:.5s}.hero .stop.s3{animation-delay:1s}
+.hero .stop.far{fill:var(--warn);animation-delay:1.5s}
+@keyframes flow{to{stroke-dashoffset:-64}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:1}}
+@media (max-width:900px){.hero{display:none}}
+/* top: timeline, counter, language */
+.timeline{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:30;cursor:pointer}
+.timeline>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.timeline:hover{height:7px}
+.counter{position:fixed;top:20px;right:28px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.08em;z-index:30;text-align:right}
+.counter b{color:var(--accent)}
+body.panel-open .counter{right:calc(min(400px,92vw) + 20px)}
+.langsw{position:fixed;top:16px;left:24px;z-index:30;display:flex;gap:2px;background:var(--hud);border:1.5px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(14px);cursor:pointer}
+.langsw span{padding:6px 14px;border-radius:999px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;font-weight:700;color:var(--muted);transition:.25s}
+html[data-lang="pt"] .langsw .pt,html[data-lang="en"] .langsw .en{background:var(--accent);color:#04211d;box-shadow:0 2px 10px var(--glow)}
+.langsw:hover{border-color:var(--accent)}
+/* HUD */
+.hud{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--hud);border:1px solid var(--line);border-radius:999px;padding:8px 14px;backdrop-filter:blur(18px);z-index:40;max-width:96vw;overflow-x:auto;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+body.panel-open .hud{left:calc(50% - min(200px,46vw))}
+.dots{display:flex;gap:5px;align-items:center;padding:0 4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line);border:none;padding:0;cursor:pointer;flex:none;transition:.25s}
+.dot.on{background:var(--accent);box-shadow:0 0 8px var(--accent);transform:scale(1.5)}
+.sep{width:1px;height:18px;background:var(--line);flex:none;margin:0 4px}
+.hb{background:none;border:1px solid transparent;color:var(--ink);font-size:15px;line-height:1;padding:7px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:.2s}
+.hb:hover,.hb:focus-visible{border-color:var(--accent);background:var(--glow);outline:none}
+.hb.on{background:var(--accent);color:#04211d;font-weight:700}
+.hb.nav{font-size:17px;min-width:38px}
+.hb.insight{font-weight:700;color:var(--accent)}
+.hb.insight.on{color:#04211d}
+.hb:disabled{opacity:.35;cursor:default}
+/* Insight panel */
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--hud);border-left:1px solid var(--line);backdrop-filter:blur(18px);z-index:35;padding:74px 24px 100px;overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+body.panel-open .panel{transform:none}
+.panel .eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px}
+.panel .ptitle{font-weight:700;margin:0 0 14px;font-size:1.05rem}
+.panel .body p{font-size:.98rem;line-height:1.65;margin:0 0 14px}
+.panel .priv{border-left:3px solid var(--warn);padding:.3em .8em;color:var(--muted);font-size:.78rem;margin-top:18px}
+/* modals */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.ov.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 28px;max-width:640px;width:100%;max-height:82vh;overflow:auto}
+.modal h3{margin:0 0 14px;color:var(--accent);font-size:1.1rem}
+.modal .faq{padding:10px 0;border-bottom:1px solid var(--line)}.modal .faq p{font-size:.92rem;margin:.3em 0 0;color:var(--muted)}
+.modal .gl{display:grid;grid-template-columns:9.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}.modal .gl span{color:var(--muted)}
+.modal .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.modal .close{margin-top:16px;width:100%;background:var(--accent);color:#04211d;border:none;border-radius:10px;padding:10px;font-weight:700;cursor:pointer;font-size:1rem}
+.modal kbd{border:1px solid var(--line);border-radius:5px;padding:0 .45em;background:var(--bg)}
+.modal p,.modal li{font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.hero .route,.hero .stop{animation:none}.slide.active{animation:none}}
+@media (max-width:900px){body.panel-open .slide{right:0}.panel{width:100vw}body.panel-open .hud{left:50%}body.panel-open .counter{right:28px}.slide{padding:8vh 5vw 16vh}}
+@media print{
+  html,body{height:auto;background:#fff;color:#000}
+  .hud,.timeline,.counter,.langsw,.panel,.ov,.hero{display:none!important}
+  .deck,.stage{display:block;height:auto;overflow:visible}
+  .slide{position:static;display:block!important;page-break-after:always;min-height:95vh;overflow:visible;padding:24px;animation:none}
+  .notes{display:none!important}
+  .card,th{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="timeline" id="tl" title="Click to jump / Clique para pular"><div id="prog"></div></div>
+<div class="counter"><b id="count">01</b> / 15</div>
+<div class="langsw" id="lang" role="button" tabindex="0" aria-label="Switch language / Trocar idioma"><span class="pt">PT</span><span class="en">EN</span></div>
+<div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide" data-title-en="The problem" data-title-pt="O problema">
+ <div lang="en"><p class="phase">CRISP-DM (Cross-Industry Standard Process for Data Mining, the standard six-phase method for data projects) · 1 Business understanding</p><p class="kicker">São Paulo Transit Desert Mapper · FabiWay</p>
+  <h1>“The stop is only 500 meters away.”</h1>
+  <p>On a map, that sounds close. On the street, it may be uphill, without a sidewalk, across a busy road. Who is far from scheduled bus service in São Paulo, and how many people live there?</p>
+  <p class="notice">Analytical result based on open data and on parameters approved by the author. It does not measure service quality and does not replace field assessment.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM (Cross-Industry Standard Process for Data Mining, o método padrão de projetos de dados, em seis fases) · 1 Entendimento do negócio</p><p class="kicker">São Paulo Transit Desert Mapper · FabiWay</p>
+  <h1>“A parada fica a só 500 metros.”</h1>
+  <p>No mapa, parece perto. Na rua, pode ser ladeira acima, sem calçada, atravessando uma avenida movimentada. Quem está longe do serviço de ônibus programado em São Paulo, e quantas pessoas vivem ali?</p>
+  <p class="notice">Resultado analítico baseado em dados abertos e em parâmetros aprovados pela autora. Não mede a qualidade do serviço nem substitui diagnóstico de campo.</p></div>
+ <svg class="hero" viewBox="0 0 520 220" aria-hidden="true" focusable="false"><path class="route" d="M10 170 C 90 170, 110 60, 200 70 S 330 190, 400 120 S 480 40, 510 50"/><circle class="stop" cx="10" cy="170" r="7"/><circle class="stop s2" cx="200" cy="70" r="7"/><circle class="stop s3" cx="400" cy="120" r="7"/><circle class="stop far" cx="510" cy="50" r="7"/></svg>
+ <aside class="notes fala">
+  <div lang="en"><p>I will start with a sentence we hear a lot: “the stop is only five hundred meters away”. On a map, that sounds close. On the street, it may be a steep hill, a missing sidewalk, a busy avenue that is hard to cross.</p><p>This is FabiWay (the name of the app prototype; the technical project is called São Paulo Transit Desert Mapper). It asks two things together: who is far from bus service with a schedule, and how many people live there.</p><p>“Transit desert” (a region where access to public transport is low) is a working term. When I talk about a neighborhood I will say “low access”, never “bad neighborhood”.</p><p>One warning: everything I show is an analytical result from open data. It does not measure service quality and does not replace a field visit.</p></div>
+  <div lang="pt"><p>Vou começar com uma frase que a gente ouve muito: “a parada fica a só quinhentos metros”. No mapa, isso parece perto. Na rua, pode ser uma ladeira, uma calçada que não existe, uma avenida difícil de atravessar.</p><p>Este é o FabiWay (o nome do protótipo de aplicativo; o projeto técnico se chama São Paulo Transit Desert Mapper, ou “mapeador de desertos de transporte de São Paulo”). Ele faz duas perguntas juntas: quem está longe do ônibus com horário programado, e quantas pessoas moram ali.</p><p>“Deserto de transporte” (uma região onde o acesso ao transporte público é baixo) é um termo de trabalho. Quando eu falar de um bairro, vou dizer “baixo acesso”, nunca “bairro ruim”.</p><p>E um aviso: tudo que vou mostrar é um resultado analítico com dados abertos. Ele não mede a qualidade do serviço e não substitui uma visita a campo.</p></div></aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title-en="Purpose and questions" data-title-pt="Propósito e perguntas">
+ <div lang="en"><p class="phase">CRISP-DM · 1 Business understanding</p><h2>What the project does, and the questions it answers</h2><p><b>What it does:</b> shows, for each census sector of São Paulo, how far it is from bus stops with scheduled service, and how many people live there.</p><p><b>The problem:</b> low access to scheduled public transport is usually told in one distance sentence. That hides how many people are affected and what a map leaves out.</p><table><tr><th>#</th><th>Question</th><th>Status</th><th>Answered in</th></tr><tr><td>1</td><td>Why was the neighborhood chosen?</td><td><span class="st st-p">Pending</span></td><td>slide 5</td></tr><tr><td>2</td><td>What is its population?</td><td><span class="st st-p">Pending</span></td><td>slide 9</td></tr><tr><td>3</td><td>When did metro/train arrive?</td><td><span class="st st-x">External research, to confirm</span></td><td>slide 9</td></tr><tr><td>4</td><td>Which tools and libraries were used?</td><td><span class="st st-v">Verified</span></td><td>slide 11</td></tr><tr><td>5</td><td>Time from the farthest point to Sé, Pinheiros and Barra Funda?</td><td><span class="st st-p">Pending</span></td><td>slide 10</td></tr><tr><td>6</td><td>Is any improvement forecast?</td><td><span class="st st-x">External research, to confirm</span></td><td>slide 9</td></tr><tr><td>7</td><td>What solution is proposed?</td><td><span class="st st-p">Pending</span></td><td>slide 10</td></tr></table></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 1 Entendimento do negócio</p><h2>O que o projeto faz, e as perguntas que responde</h2><p><b>O que faz:</b> mostra, para cada setor censitário de São Paulo, a que distância ele está de paradas de ônibus com serviço programado e quantas pessoas vivem ali.</p><p><b>O problema:</b> o baixo acesso ao transporte público programado costuma ser contado numa frase de distância. Isso esconde quantas pessoas são afetadas e o que o mapa deixa de fora.</p><table><tr><th>#</th><th>Pergunta</th><th>Estado</th><th>Respondida em</th></tr><tr><td>1</td><td>Por que o bairro foi escolhido?</td><td><span class="st st-p">Pendente</span></td><td>slide 5</td></tr><tr><td>2</td><td>Qual é a população?</td><td><span class="st st-p">Pendente</span></td><td>slide 9</td></tr><tr><td>3</td><td>Quando o metrô/trem chegou?</td><td><span class="st st-x">Pesquisa externa, a confirmar</span></td><td>slide 9</td></tr><tr><td>4</td><td>Quais ferramentas e bibliotecas foram usadas?</td><td><span class="st st-v">Verificado</span></td><td>slide 11</td></tr><tr><td>5</td><td>Tempo do ponto mais distante até Sé, Pinheiros e Barra Funda?</td><td><span class="st st-p">Pendente</span></td><td>slide 10</td></tr><tr><td>6</td><td>Há previsão de melhora?</td><td><span class="st st-x">Pesquisa externa, a confirmar</span></td><td>slide 9</td></tr><tr><td>7</td><td>Qual solução é proposta?</td><td><span class="st st-p">Pendente</span></td><td>slide 10</td></tr></table></div>
+ <aside class="notes fala">
+  <div lang="en"><p>In two sentences: for each census sector of São Paulo (the small area into which the Census organizes its count of residents), the project shows how far it is from bus stops with scheduled service and how many people live there.</p><p>The problem is that low access is usually told in one sentence, “it is 500 meters away”, which hides how many people are affected and what the map leaves out, such as slopes, sidewalks and crossings.</p><p>Here are the seven questions the professor asked, numbered the way he wrote them. Each one has a status: verified, external research to confirm, or pending. Each points to the slide where I answer it. I am direct on purpose: some I already answer, some I only researched, and some still depend on my decisions.</p></div>
+  <div lang="pt"><p>Em duas frases: o projeto mostra, para cada setor censitário de São Paulo (a pequena área em que o Censo organiza a contagem de moradores), a que distância ele está de paradas de ônibus com serviço programado e quantas pessoas vivem ali.</p><p>O problema é que o baixo acesso costuma ser contado numa frase só, “fica a 500 metros”, e isso esconde quantas pessoas são afetadas e o que o mapa deixa de fora, como ladeira, calçada e travessia.</p><p>Aqui estão as sete perguntas que o professor pediu, numeradas do jeito que ele escreveu. Cada uma tem um estado: verificada, pesquisa externa a confirmar, ou pendente. E cada uma aponta para o slide em que eu respondo. Fui direta de propósito: algumas eu já respondo, outras eu só pesquisei, e outras ainda dependem de decisões minhas.</p></div></aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title-en="Who and why different" data-title-pt="Para quem e o que muda">
+ <div lang="en"><p class="phase">CRISP-DM · 1 Business understanding</p><h2>Who it is for, and what is different</h2><div class="cols"><div class="card"><b>Who</b><ul><li>Students and researchers: reproducible numbers.</li><li>Community groups: a map and two clear rankings.</li><li>Teachers and reviewers: rigor with every limit visible.</li></ul><p><span class="tag warn">Personas are fictional</span><span class="tag warn">No user research yet</span></p></div><div class="card"><b>What is different</b><ul><li>A parameter is used only if the author approved it; nothing is guessed.</li><li>Two rankings (worst access; most estimated people affected), never one score.</li></ul></div></div></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 1 Entendimento do negócio</p><h2>Para quem, e o que muda</h2><div class="cols"><div class="card"><b>Para quem</b><ul><li>Estudantes e pesquisadoras: números reprodutíveis.</li><li>Grupos comunitários: um mapa e dois rankings claros.</li><li>Professores e avaliadores: rigor com todo limite à vista.</li></ul><p><span class="tag warn">Personas fictícias</span><span class="tag warn">Ainda sem pesquisa com usuários</span></p></div><div class="card"><b>O que muda</b><ul><li>Um parâmetro só é usado se a autora aprovou; nada é chutado.</li><li>Dois rankings (pior acesso; mais pessoas estimadas afetadas), nunca uma pontuação.</li></ul></div></div></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Three kinds of readers: students and researchers, community groups and reviewers. But note that these are personas, that is, imagined profiles. I have not interviewed real people, so I do not claim demand exists. That is unknown in the materials I have.</p><p>What is different is the method. A parameter, such as the distance I treat as “close”, enters the calculation only if I approve it. Nothing is guessed silently.</p><p>And there are two rankings (ordered lists), never a single score: one shows who has the worst access, the other shows where the most estimated people are affected. A single score would hide choices behind invisible weights.</p></div>
+  <div lang="pt"><p>São três tipos de leitores: estudantes e pesquisadoras, grupos comunitários e avaliadores. Mas atenção: são personas, ou seja, perfis imaginados. Eu ainda não entrevistei pessoas reais, então não afirmo que existe demanda. Isso é desconhecido nos materiais que tenho.</p><p>O que muda é o método. Um parâmetro, como a distância que considero “perto”, só entra no cálculo se eu aprovar. Nada é chutado em silêncio.</p><p>E há dois rankings (listas ordenadas), nunca uma nota única: um mostra quem tem o pior acesso, o outro mostra onde há mais pessoas estimadas afetadas. Uma nota única esconderia escolhas atrás de pesos invisíveis.</p></div></aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title-en="Why these areas" data-title-pt="Por que estas áreas">
+ <div lang="en"><p class="phase">CRISP-DM · 1 Business · 2 Data understanding</p><h2>Question 1: why these areas?</h2><p>The analysis covers the whole municipality. Two areas are opened as <b>case studies</b> inside it.</p><table><tr><th>Role</th><th>Area</th><th>Why proposed</th></tr><tr><td>Main</td><td><b>Grajaú</b></td><td>Peripheral; a CPTM (state commuter-rail company) Line 9-Esmeralda station exists, so questions 3 and 5 apply</td></tr><tr><td>Contrast</td><td><b>Parelheiros</b></td><td>Peripheral; no rail station today; a rail extension is only under study; fits the feeder-bus example</td></tr></table><p><span class="st st-p">Pending</span> Criteria to check on the data: population, scarcity of scheduled stops, rail presence, data availability. No criterion has an approved threshold. The author confirms the areas.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 1 Negócio · 2 Entendimento dos dados</p><h2>Pergunta 1: por que estas áreas?</h2><p>A análise cobre o município inteiro. Duas áreas são abertas como <b>estudos de caso</b> dentro dele.</p><table><tr><th>Papel</th><th>Área</th><th>Por que proposta</th></tr><tr><td>Principal</td><td><b>Grajaú</b></td><td>Periférica; existe estação da CPTM (empresa estadual de trens) na Linha 9-Esmeralda, então as perguntas 3 e 5 se aplicam</td></tr><tr><td>Contraste</td><td><b>Parelheiros</b></td><td>Periférica; sem estação de trem hoje; extensão de trem só em estudo; combina com o exemplo de ônibus alimentador</td></tr></table><p><span class="st st-p">Pendente</span> Critérios a conferir nos dados: população, escassez de paradas programadas, presença de trem, disponibilidade de dados. Nenhum critério tem limiar aprovado. A autora confirma as áreas.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Question 1: why these areas? The analysis covers the whole municipality, urban and rural. Inside it I open two case studies, which are closer looks at two areas.</p><p>Grajaú is the main area: it is peripheral and has a CPTM (Companhia Paulista de Trens Metropolitanos, the state commuter-rail company) train station on Line 9-Esmeralda, so the questions about trains and about time to the stations make sense there. Parelheiros is the contrast: also peripheral, but with no train station, and a rail extension is only under study.</p><p>These are proposals. The criteria are periphery, population, few scheduled stops, rail presence and available data. They still have to be checked on the data, and none has an approved threshold. I confirm the areas after that check.</p></div>
+  <div lang="pt"><p>Pergunta 1: por que essas áreas? A análise cobre o município inteiro, urbano e rural. Dentro dele, abro dois estudos de caso, que são olhares mais de perto em duas áreas.</p><p>O Grajaú é a área principal: é periférico e tem estação de trem da CPTM (Companhia Paulista de Trens Metropolitanos, a empresa estadual dos trens) na Linha 9-Esmeralda, então as perguntas sobre trem e sobre tempo até as estações fazem sentido. Parelheiros é o contraste: também é periférico, mas não tem estação de trem, e uma extensão da linha de trem só está em estudo.</p><p>São propostas. Os critérios são periferia, população, poucas paradas programadas, presença de trem e dados disponíveis. Eles ainda precisam ser conferidos nos dados, e nenhum tem limiar aprovado. Eu confirmo as áreas depois dessa conferência.</p></div></aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title-en="Data" data-title-pt="Dados">
+ <div lang="en"><p class="phase">CRISP-DM · 2 Data understanding</p><h2>Data</h2>
+  <table><tr><th>Source</th><th>Used for</th><th>Open point</th></tr>
+  <tr><td>IBGE (Brazilian Institute of Geography and Statistics) Census 2022, census sectors</td><td>Population (<code>v0001</code>, “Total de pessoas”) and sector shapes</td><td>Primary total, release and date to confirm</td></tr>
+  <tr><td>SPTrans (São Paulo Transporte, the city bus company) GTFS (General Transit Feed Specification: scheduled stops, lines and times)</td><td>Stops and scheduled departures (frequency-based)</td><td>Feed date and completeness unknown</td></tr>
+  <tr><td>GeoSampa (City Hall map portal)</td><td>Districts and stations, for context</td><td>Date and licence pending</td></tr></table>
+  <p class="notice">Census 2022 and the transport feed have different reference dates. Sectors, not people, are the unit. Question 2 (population of the area) uses the <code>NM_BAIRRO</code> / <code>NM_DIST</code> columns: whether they match the chosen areas is unknown in the materials provided.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 2 Entendimento dos dados</p><h2>Dados</h2>
+  <table><tr><th>Fonte</th><th>Usada para</th><th>Ponto em aberto</th></tr>
+  <tr><td>Censo 2022 do IBGE (Instituto Brasileiro de Geografia e Estatística), setores censitários</td><td>População (<code>v0001</code>, “Total de pessoas”) e formas dos setores</td><td>Total primário, versão e data a confirmar</td></tr>
+  <tr><td>GTFS (General Transit Feed Specification: paradas, linhas e horários programados) da SPTrans (São Paulo Transporte, a empresa municipal de ônibus)</td><td>Paradas e partidas programadas (baseado em frequências)</td><td>Data e completude do feed desconhecidas</td></tr>
+  <tr><td>GeoSampa (portal de mapas da Prefeitura)</td><td>Distritos e estações, para contexto</td><td>Data e licença pendentes</td></tr></table>
+  <p class="notice">O Censo 2022 e o feed de transporte têm datas de referência diferentes. A unidade é o setor, não a pessoa. A pergunta 2 (população da área) usa as colunas <code>NM_BAIRRO</code> / <code>NM_DIST</code>: se coincidem com as áreas escolhidas é desconhecido nos materiais fornecidos.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Three sources. The first is the 2022 Census from IBGE (Brazilian Institute of Geography and Statistics, the agency that runs the Census), which gives the population of each sector in the column v0001 (the IBGE column called “Total de pessoas”, the number of residents of the sector) and the shape of the sectors. The second is the GTFS (General Transit Feed Specification, the open format in which transit agencies publish stops, lines and scheduled times) from SPTrans (São Paulo Transporte, the city company that manages the buses), which says where the stops are and when buses run. The third is GeoSampa (the São Paulo City Hall portal for maps and geographic data), which I use only as context, for districts and stations.</p><p>I say the open points out loud, because that builds trust: the official IBGE total with its version and date, the date and completeness of the bus feed, and the licences still need to be confirmed. The Census and the feed have different dates.</p><p>About question 2, the population of a neighborhood: the IBGE file has NM_BAIRRO and NM_DIST (columns of the IBGE file with the neighborhood name and the district name), but I have not yet checked that they are filled and match the areas I chose. That is why this answer is pending.</p></div>
+  <div lang="pt"><p>Três fontes. A primeira é o Censo 2022 do IBGE (Instituto Brasileiro de Geografia e Estatística, o órgão que realiza o Censo), que traz a população de cada setor na coluna v0001 (coluna do IBGE chamada “Total de pessoas”, o número de moradores do setor) e o desenho dos setores. A segunda é o GTFS (General Transit Feed Specification, o formato aberto em que as empresas de transporte publicam paradas, linhas e horários programados) da SPTrans (São Paulo Transporte, a empresa da Prefeitura que gerencia os ônibus da cidade), que diz onde ficam as paradas e em que horários passam os ônibus. A terceira é o GeoSampa (portal de mapas e dados geográficos da Prefeitura de São Paulo), que uso só como contexto, para distritos e estações.</p><p>Digo em voz alta os pontos em aberto, porque isso dá confiança: o total oficial do IBGE com versão e data, a data e a completude do feed de ônibus, e as licenças ainda precisam ser confirmados. O Censo e o feed têm datas diferentes.</p><p>Sobre a pergunta 2, a população de um bairro: o arquivo do IBGE tem NM_BAIRRO e NM_DIST (colunas do arquivo do IBGE com o nome do bairro e o do distrito), mas ainda não conferi se estão preenchidas e se batem com as áreas que escolhi. Por isso essa resposta está pendente.</p></div></aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title-en="Method" data-title-pt="Método">
+ <div lang="en"><p class="phase">CRISP-DM · 3 Preparation · 4 Modeling</p><h2>Method, in four moves</h2>
+  <ol style="font-size:clamp(1rem,2vw,1.45rem)"><li>Put sectors and stops in a metric coordinate system (EPSG:31983 (coordinate system in meters for the São Paulo region)).</li>
+  <li><b>Result A</b>: is the sector’s representative point within the approved distance of an eligible stop? (yes / no / undetermined)</li>
+  <li><b>Result B</b>: what share of the sector’s area lies inside the union of stop buffers? (no double counting)</li>
+  <li>Rank sectors with population above zero: by distance, and by estimated people affected.</li></ol>
+  <p class="notice">Straight-line distance is not a walking route. No minutes are shown: walking speed is pending approval.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 3 Preparação · 4 Modelagem</p><h2>Método, em quatro passos</h2>
+  <ol style="font-size:clamp(1rem,2vw,1.45rem)"><li>Colocar setores e paradas em um sistema de coordenadas métrico (EPSG:31983 (sistema de coordenadas em metros para a região de São Paulo)).</li>
+  <li><b>Resultado A</b>: o ponto representativo do setor está dentro da distância aprovada de uma parada elegível? (sim / não / indeterminado)</li>
+  <li><b>Resultado B</b>: que parcela da área do setor está dentro da união dos buffers das paradas? (sem dupla contagem)</li>
+  <li>Ordenar setores com população acima de zero: por distância e por pessoas estimadas afetadas.</li></ol>
+  <p class="notice">Distância em linha reta não é rota a pé. Nenhum minuto é exibido: a velocidade de caminhada aguarda aprovação.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>The method has four moves. First, I place sectors and stops in a coordinate system in meters, EPSG:31983 (a code for a coordinate system in meters, SIRGAS 2000 / UTM zone 23 South, which covers the São Paulo region), because measuring distance in degrees of latitude and longitude does not give reliable results.</p><p>Second, result A: is the sector’s representative point (a point inside the area that stands for it) within the approved distance of an eligible stop? The answer can be yes, no or undetermined.</p><p>Third, result B: what fraction of the sector’s area lies inside the distance circles drawn around the stops (called buffers), without counting twice where circles overlap.</p><p>Fourth, the rankings, only for sectors with population above zero. Note that straight-line distance is not a walking path, so I show no minutes. The walking speed still needs my approval.</p></div>
+  <div lang="pt"><p>O método tem quatro passos. Primeiro, coloco setores e paradas em um sistema de coordenadas em metros, o EPSG:31983 (código de um sistema de coordenadas em metros, o SIRGAS 2000 / UTM zona 23 Sul, que cobre a região de São Paulo), porque medir distância em graus de latitude e longitude não dá resultado confiável.</p><p>Segundo, o resultado A: o ponto representativo do setor (um ponto dentro da área que a resume) está dentro da distância aprovada de uma parada elegível? A resposta pode ser sim, não ou indeterminado.</p><p>Terceiro, o resultado B: que fração da área do setor está dentro dos círculos de distância desenhados ao redor das paradas (os chamados buffers), sem contar duas vezes onde os círculos se sobrepõem.</p><p>Quarto, os rankings, só com setores de população acima de zero. Repare: distância em linha reta não é caminho a pé, e por isso não mostro minutos. A velocidade de caminhada ainda precisa da minha aprovação.</p></div></aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title-en="Decisions" data-title-pt="Decisões">
+ <div lang="en"><p class="phase">CRISP-DM · 3 Preparation · 4 Modeling</p><h2>Approved and still open</h2>
+  <div class="cols"><div class="card"><span class="tag">Approved</span><ul><li>Whole municipality</li><li>Population first, territorial coverage as comparison</li><li>Zeros kept, no imputation; missing is not zero</li><li>Eligibility: population &gt; 0, no extra cutoff</li><li>Two rankings, no combined score</li></ul></div>
+  <div class="card"><span class="tag warn">Open</span><ul><li>“Served” distance threshold and boundary rule</li><li>Walking speed</li><li>Service window and role of frequency</li><li>Uniform-distribution hypothesis</li><li>Tie-breakers; invalid geometries (repair suspended)</li></ul></div></div></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 3 Preparação · 4 Modelagem</p><h2>Aprovado e ainda em aberto</h2>
+  <div class="cols"><div class="card"><span class="tag">Aprovado</span><ul><li>Município inteiro</li><li>População primeiro, cobertura territorial como comparação</li><li>Zeros mantidos, sem imputação; ausente não é zero</li><li>Elegibilidade: população &gt; 0, sem corte extra</li><li>Dois rankings, sem pontuação combinada</li></ul></div>
+  <div class="card"><span class="tag warn">Em aberto</span><ul><li>Limiar de distância de “atendido” e regra de fronteira</li><li>Velocidade de caminhada</li><li>Janela de serviço e papel da frequência</li><li>Hipótese de distribuição uniforme</li><li>Desempates; geometrias inválidas (reparo suspenso)</li></ul></div></div></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Here I separate what is decided from what is open. Decided: the scope is the whole municipality, population comes first and territorial coverage is the comparison, areas with registered population equal to zero stay as they are, without filling in, and there are two separate rankings.</p><p>Open, with no value fixed in the code: the distance limit, with candidates of 400, 500, 800 and 1,000 meters; whether the boundary is inclusive or exclusive; the walking speed, with candidates of 3.6, 4.8 and 5.4 kilometers per hour; the service time window; the uniform-distribution hypothesis for population; the tie-breaking rules; and three sectors with invalid geometry, which will not be repaired without new authorization.</p><p>This list is the proof that the code does not guess parameters.</p></div>
+  <div lang="pt"><p>Aqui separo o que está decidido do que está aberto. Decidido: o escopo é o município inteiro, a população vem primeiro e a cobertura do território é a comparação, as áreas com população registrada igual a zero ficam como estão, sem preenchimento, e são dois rankings separados.</p><p>Em aberto, e sem nenhum valor fixado no código: a distância limite, que tem candidatas de 400, 500, 800 e 1.000 metros; se a fronteira é inclusiva ou exclusiva; a velocidade de caminhada, com candidatas de 3,6, 4,8 e 5,4 quilômetros por hora; a janela de horário do serviço; a hipótese de distribuição uniforme da população; os critérios de desempate; e três setores com geometria inválida, que não serão consertados sem nova autorização.</p><p>Essa lista é a prova de que o código não chuta parâmetros.</p></div></aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title-en="Evidence" data-title-pt="Evidências">
+ <div lang="en"><p class="phase">CRISP-DM · 5 Evaluation</p><h2>What has been checked</h2>
+  <table><tr><th>Fact</th><th>Value recorded</th><th>Where it was checked</th></tr>
+  <tr><td>Sectors, São Paulo municipality</td><td>27,301</td><td>Claude’s review environment</td></tr>
+  <tr><td>Sum of <code>v0001</code></td><td>11,451,999</td><td>Same; equals a City Hall bulletin (secondary source)</td></tr>
+  <tr><td>Sectors with registered population equal to zero</td><td>412 (373 / 1 / 32 / 6 by household fields)</td><td>Same</td></tr>
+  <tr><td>Invalid geometries</td><td>3, not repaired</td><td>Same</td></tr></table>
+  <p class="notice"><b>Local reproduction on the Mac is pending:</b> prepare_ibge.py was not executed by the author. Tests are written, not executed. No ranking has been computed.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 5 Avaliação</p><h2>O que foi verificado</h2>
+  <table><tr><th>Fato</th><th>Valor registrado</th><th>Onde foi verificado</th></tr>
+  <tr><td>Setores do município de São Paulo</td><td>27.301</td><td>Ambiente de revisão do Claude</td></tr>
+  <tr><td>Soma de <code>v0001</code></td><td>11.451.999</td><td>Idem; igual a um boletim da Prefeitura (fonte secundária)</td></tr>
+  <tr><td>Setores com população registrada igual a zero</td><td>412 (373 / 1 / 32 / 6 pelos campos de domicílios)</td><td>Idem</td></tr>
+  <tr><td>Geometrias inválidas</td><td>3, não reparadas</td><td>Idem</td></tr></table>
+  <p class="notice"><b>Reprodução local no Mac pendente:</b> prepare_ibge.py não foi executado pela autora. Os testes estão escritos, não executados. Nenhum ranking foi calculado.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>I need to be exact about where the numbers come from. These values came from an earlier run, reported by the AI assistant Claude: 27,301 sectors, a population sum of 11,451,999 people, 412 sectors with registered population equal to zero and 3 with invalid geometry.</p><p>I have not yet reproduced this on my own computer. The tests for the new code were written but not yet run, so there are no pass or fail counts.</p><p>And there are no rankings yet: they will be computed only after I approve the parameters. I prefer to show this clearly rather than show numbers that look more final than they are.</p></div>
+  <div lang="pt"><p>Preciso ser exata sobre a origem dos números. Estes valores vieram de uma execução anterior, relatada pela assistente de IA Claude: 27.301 setores, soma da população de 11.451.999 pessoas, 412 setores com população registrada igual a zero e 3 com geometria inválida.</p><p>Eu ainda não reproduzi isso no meu computador. Os testes do código novo foram escritos, mas ainda não foram executados, então não existem contagens de aprovados ou reprovados.</p><p>E ainda não há rankings: eles só serão calculados depois que eu aprovar os parâmetros. Prefiro mostrar isso com clareza a mostrar números que pareçam mais finais do que são.</p></div></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title-en="Territory sheet" data-title-pt="Ficha do território">
+ <div lang="en"><p class="phase">CRISP-DM · 2 Data understanding · 5 Evaluation</p><h2>Territory sheet: population, rail history, outlook</h2><table><tr><th>Question</th><th>Answer now</th><th>Status</th></tr><tr><td>2. Population</td><td>Sum of <code>v0001</code> over the sectors in the area. Not yet computed. The sector layer has <code>NM_BAIRRO</code> and <code>NM_DIST</code> columns; whether they are filled and match the chosen areas is unknown in the materials provided. Municipal total, for context: 11,451,999.</td><td><span class="st st-p">Pending</span></td></tr><tr><td>3. Rail arrival</td><td>Grajaú: station on Line 9-Esmeralda rebuilt and reopened 21 Apr 2008; an older FEPASA (former state railway company) station closed in Dec 2001 (source gives two opening years). Parelheiros: no rail station found.</td><td><span class="st st-x">External research, to confirm</span></td></tr><tr><td>6. Outlook</td><td>Parelheiros: Line 9 extension from Varginha under study (governor, 13 Apr 2026); no approval, date or cost reported. Grajaú: not yet researched.</td><td><span class="st st-x">External research, to confirm</span></td></tr></table><p class="notice">Web sources are research leads. Confirm with CPTM (state commuter-rail company) or Metrô before the final report.</p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 2 Entendimento dos dados · 5 Avaliação</p><h2>Ficha do território: população, história do trem, perspectiva</h2><table><tr><th>Pergunta</th><th>Resposta agora</th><th>Estado</th></tr><tr><td>2. População</td><td>Soma de <code>v0001</code> dos setores da área. Ainda não calculada. A camada de setores tem as colunas <code>NM_BAIRRO</code> e <code>NM_DIST</code>; se estão preenchidas e coincidem com as áreas escolhidas é desconhecido nos materiais fornecidos. Total do município, para contexto: 11.451.999.</td><td><span class="st st-p">Pendente</span></td></tr><tr><td>3. Chegada do trem</td><td>Grajaú: estação da Linha 9-Esmeralda reconstruída e reaberta em 21/04/2008; uma estação antiga da FEPASA (antiga empresa ferroviária do estado) foi desativada em dez/2001 (a fonte dá dois anos de abertura). Parelheiros: nenhuma estação de trem encontrada.</td><td><span class="st st-x">Pesquisa externa, a confirmar</span></td></tr><tr><td>6. Perspectiva</td><td>Parelheiros: extensão da Linha 9 a partir de Varginha em estudo (governador, 13/04/2026); sem aprovação, data ou custo informados. Grajaú: ainda não pesquisado.</td><td><span class="st st-x">Pesquisa externa, a confirmar</span></td></tr></table><p class="notice">Fontes da web são pistas de pesquisa. Confirme com a CPTM (empresa estadual de trens) ou o Metrô antes do relatório final.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>This is the territory sheet, with questions 2, 3 and 6. Each row has a status label and I will read the label out loud.</p><p>Question 2, population: pending. The calculation is to add up the column v0001 (the IBGE column called “Total de pessoas”, the number of residents of the sector) for the sectors of the area, but I have not yet checked the neighborhood and district names in the data. The municipal total, 11,451,999, is here only as context.</p><p>Question 3, when the train arrived: in Grajaú, the current station on Line 9-Esmeralda was rebuilt and reopened in April 2008. Before that there was a FEPASA (Ferrovia Paulista S.A., a former state railway company) station, deactivated in December 2001, and the source I read gives two different opening years. In Parelheiros I found no train station.</p><p>Question 6, forecast of improvement: in April 2026 the state governor said the concessionaire was finishing studies to extend Line 9 toward Parelheiros. No approval, date or cost was reported. For Grajaú I have not researched yet.</p><p>All of this comes from web sources and must be confirmed with CPTM (Companhia Paulista de Trens Metropolitanos, the state commuter-rail company) or the Metro before the final report.</p></div>
+  <div lang="pt"><p>Esta é a ficha do território, com as perguntas 2, 3 e 6. Cada linha tem um selo de estado e eu vou ler o selo em voz alta.</p><p>Pergunta 2, população: pendente. A conta é somar a coluna v0001 (coluna do IBGE chamada “Total de pessoas”, o número de moradores do setor) dos setores da área, mas ainda não conferi o bairro e o distrito nos dados. O total do município, 11.451.999, está aqui só como contexto.</p><p>Pergunta 3, quando o trem chegou: no Grajaú, a estação atual da Linha 9-Esmeralda foi reconstruída e reaberta em abril de 2008. Existiu antes uma estação da FEPASA (Ferrovia Paulista S.A., antiga empresa ferroviária do estado), desativada em dezembro de 2001, e a fonte que li dá dois anos diferentes para a abertura. Em Parelheiros, não encontrei estação de trem.</p><p>Pergunta 6, previsão de melhora: em abril de 2026, o governador disse que a concessionária concluía estudos para estender a Linha 9 em direção a Parelheiros. Não há aprovação, data nem custo informados. Para o Grajaú, ainda não pesquisei.</p><p>Tudo isso vem de fontes da web e precisa ser confirmado com a CPTM (Companhia Paulista de Trens Metropolitanos, a empresa estadual dos trens) ou o Metrô antes do relatório final.</p></div></aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title-en="Benchmark and proposal" data-title-pt="Benchmark e proposta">
+ <div lang="en"><p class="phase">CRISP-DM · 5 Evaluation · 6 Deployment</p><h2>Benchmark and proposed solution</h2><div class="cols"><div class="card"><b>5. Benchmark to Sé, Pinheiros, Barra Funda</b><p><span class="st st-p">Pending</span></p><ul><li>Exploratory: straight-line distance from the farthest point of the area to the nearest stop and to the three stations.</li><li>Minutes only as distance ÷ speed, with a walking speed that I still have to approve (the candidates are in the project documents).</li><li><b>Not a real trip time.</b> That needs transit routing over the GTFS (General Transit Feed Specification: scheduled stops, lines and times): next step.</li></ul></div><div class="card"><b>7. Proposed solution</b><p><span class="st st-p">Pending</span> Hypotheses, effect unknown</p><ul><li>Extend a rail line that already reaches a nearby neighborhood.</li><li>A bus or micro-bus line from the area to the nearest rail station.</li><li>Test: recompute results A and B with hypothetical stops. Not implemented yet.</li></ul></div></div></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 5 Avaliação · 6 Implantação</p><h2>Benchmark e solução proposta</h2><div class="cols"><div class="card"><b>5. Benchmark até Sé, Pinheiros, Barra Funda</b><p><span class="st st-p">Pendente</span></p><ul><li>Exploratório: distância em linha reta do ponto mais distante da área até a parada mais próxima e até as três estações.</li><li>Minutos só como distância ÷ velocidade, com uma velocidade de caminhada que ainda preciso aprovar (as candidatas estão nos documentos do projeto).</li><li><b>Não é tempo real de viagem.</b> Isso exige roteamento de transporte público sobre o GTFS (General Transit Feed Specification: paradas, linhas e horários programados): próximo passo.</li></ul></div><div class="card"><b>7. Solução proposta</b><p><span class="st st-p">Pendente</span> Hipóteses, efeito desconhecido</p><ul><li>Estender uma linha de trem que já chega a um bairro próximo.</li><li>Uma linha de ônibus ou micro-ônibus da área até a estação de trem mais próxima.</li><li>Teste: recalcular os resultados A e B com paradas hipotéticas. Ainda não implementado.</li></ul></div></div></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Question 5 asks for the time a person needs from the farthest point to Sé, Pinheiros and Barra Funda. I want to be transparent: my method gives straight-line distance, not a real trip with buses, waiting and transfers.</p><p>What I can offer is an exploratory benchmark (a reference comparison): the straight-line distance from the farthest point of the area to the nearest stop and to the three stations. Minutes appear only if I approve a walking speed, and even then they are distance divided by speed, not real time. Real time needs a route-calculation program over the GTFS (General Transit Feed Specification, the open format in which transit agencies publish stops, lines and scheduled times), which is the next step.</p><p>Question 7, the solution: I present two hypotheses. One is to extend a rail line that already reaches a neighboring neighborhood. The other is to create a bus or micro-bus line that takes the area to the nearest station. I do not claim they would work: the effect is unknown, and the test, which would be to recompute results A and B with hypothetical stops, is not implemented yet.</p></div>
+  <div lang="pt"><p>A pergunta 5 pede o tempo de uma pessoa do ponto mais distante até a Sé, Pinheiros e Barra Funda. Quero ser transparente: o meu método dá distância em linha reta, e não uma viagem de verdade, com ônibus, espera e baldeação.</p><p>O que posso oferecer é um benchmark (uma comparação de referência) exploratório: a distância em linha reta do ponto mais distante da área até a parada mais próxima e até as três estações. Minutos só aparecem se eu aprovar uma velocidade de caminhada, e mesmo assim serão uma conta de distância dividida pela velocidade, não um tempo real. O tempo real exige um programa de cálculo de rotas sobre o GTFS (General Transit Feed Specification, o formato aberto em que as empresas de transporte publicam paradas, linhas e horários programados), que é o próximo passo.</p><p>Pergunta 7, a solução: apresento duas hipóteses. Uma é estender uma linha de trem que já chega a um bairro vizinho. A outra é criar uma linha de ônibus ou micro-ônibus que leve a área até a estação mais próxima. Não afirmo que funcionariam: o efeito é desconhecido, e o teste, que seria recalcular os resultados A e B com paradas hipotéticas, ainda não está implementado.</p></div></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title-en="Tools" data-title-pt="Ferramentas">
+ <div lang="en"><p class="phase">CRISP-DM · 6 Deployment</p><h2>Question 4: tools, and how people would use it</h2><p><span class="st st-v">Verified</span> From <code>requirements*.txt</code>, <code>vendor/</code> and <code>.github/workflows/</code>.</p><table><tr><th>Layer</th><th>Tools</th></tr><tr><td>Language</td><td>Python 3.12</td></tr><tr><td>Data and geometry</td><td>pandas, numpy, geopandas, pyogrio, shapely (≥ 2), scipy, pyyaml</td></tr><tr><td>Interactive map</td><td>MapLibre GL JS (free library for interactive maps) 5.6.0, one offline HTML file, no tiles or external service</td></tr><tr><td>App (separate repository)</td><td>FabiWay, Streamlit, read-only: status, data audit, rankings (“blocked” with reason)</td></tr><tr><td>Quality</td><td>pytest, ruff, GitHub Actions, JupyterLab notebooks</td></tr></table><p><span class="tag warn">Written; not yet run end to end</span></p></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 6 Implantação</p><h2>Pergunta 4: ferramentas, e como as pessoas usariam</h2><p><span class="st st-v">Verificado</span> Em <code>requirements*.txt</code>, <code>vendor/</code> e <code>.github/workflows/</code>.</p><table><tr><th>Camada</th><th>Ferramentas</th></tr><tr><td>Linguagem</td><td>Python 3.12</td></tr><tr><td>Dados e geometria</td><td>pandas, numpy, geopandas, pyogrio, shapely (≥ 2), scipy, pyyaml</td></tr><tr><td>Mapa interativo</td><td>MapLibre GL JS (biblioteca livre de mapas interativos) 5.6.0, um arquivo HTML offline, sem tiles nem serviço externo</td></tr><tr><td>App (repositório separado)</td><td>FabiWay, Streamlit, somente leitura: situação, auditoria dos dados, rankings (“bloqueado” com o motivo)</td></tr><tr><td>Qualidade</td><td>pytest, ruff, GitHub Actions, notebooks no JupyterLab</td></tr></table><p><span class="tag warn">Escrito; ainda não executado de ponta a ponta</span></p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>Question 4, the tools. The language is Python 3.12. For data and geometry I use pandas (a library for data tables), geopandas (data tables that also hold map shapes), pyogrio (a reader for geographic files), shapely (a library of geometric shapes such as points, lines and areas), scipy (a scientific-computing library, used here to find the nearest stop) and pyyaml (a reader for configuration files).</p><p>The interactive map uses MapLibre GL JS (a free library that draws interactive maps in the browser) and is a single HTML file that works offline, loading nothing from third parties. The app, FabiWay, lives in its own repository and is read-only (it is built with Streamlit, a tool that builds web apps in Python): it shows the status, the data audit and the rankings, which appear as “blocked” while decisions are missing. That is not an error, it is the approval gate working.</p><p>For quality I use pytest (a tool for automatic tests), ruff (a checker for code errors and style), GitHub Actions (GitHub automation that runs the tests on every code upload) and JupyterLab (a notebook environment that mixes code, text and charts). Everything is written, but not yet run end to end.</p></div>
+  <div lang="pt"><p>Pergunta 4, as ferramentas. A linguagem é Python 3.12. Para dados e geometria uso pandas (biblioteca de tabelas de dados), geopandas (tabelas de dados que também guardam formas de mapa), pyogrio (leitor de arquivos geográficos), shapely (biblioteca de formas geométricas, como pontos, linhas e áreas), scipy (biblioteca de cálculo científico, aqui usada para achar a parada mais próxima) e pyyaml (leitor dos arquivos de configuração).</p><p>O mapa interativo usa MapLibre GL JS (biblioteca livre que desenha mapas interativos no navegador) e é um único arquivo HTML que funciona sem internet, sem carregar nada de terceiros. O aplicativo, o FabiWay, fica em repositório próprio e é somente de leitura (é feito em Streamlit, ferramenta que cria aplicativos web em Python): mostra a situação, a auditoria dos dados e os rankings, que aparecem como “bloqueados” enquanto faltarem decisões. Isso não é erro, é o portão de aprovação funcionando.</p><p>Para qualidade, uso pytest (ferramenta de testes automáticos), ruff (verificador de erros e de estilo do código), GitHub Actions (automação do GitHub que roda os testes a cada envio de código) e JupyterLab (ambiente de cadernos que misturam código, texto e gráficos). Tudo está escrito, mas ainda não foi executado de ponta a ponta.</p></div></aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title-en="Limits" data-title-pt="Limites">
+ <div lang="en"><p class="phase">CRISP-DM · 5 Evaluation</p><h2>What this does not say</h2>
+  <ul><li>A stop is not a service: GTFS (General Transit Feed Specification: scheduled stops, lines and times) is scheduled supply, not observed operation.</li>
+  <li>A straight line is not a walking route: sidewalks, slopes, crossings, safety, accessibility are not measured.</li>
+  <li>The representative point is not where everyone lives.</li>
+  <li>People estimates need an assumption (uniform distribution) and are never exact counts.</li>
+  <li>For neighborhoods, say “low access”, not labels that blame residents.</li></ul></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 5 Avaliação</p><h2>O que isto não diz</h2>
+  <ul><li>Parada não é serviço: o GTFS (General Transit Feed Specification: paradas, linhas e horários programados) é oferta programada, não operação observada.</li>
+  <li>Linha reta não é rota a pé: calçadas, declives, travessias, segurança e acessibilidade não são medidos.</li>
+  <li>O ponto representativo não é onde todos moram.</li>
+  <li>Estimativas de pessoas exigem uma hipótese (distribuição uniforme) e nunca são contagens exatas.</li>
+  <li>Sobre bairros, diga “baixo acesso”, e não rótulos que culpem moradores.</li></ul></div>
+ <aside class="notes fala">
+  <div lang="en"><p>This is the slide that protects the work, so I will go slowly. A stop is not a service: the GTFS (General Transit Feed Specification, the open format in which transit agencies publish stops, lines and scheduled times) shows scheduled supply, not the bus that actually came. A straight line is not a walking path. The representative point is not where everyone lives. Estimates of people depend on an assumption I have not approved yet. And the Census and the transport feed have different dates.</p><p>That is why, when I talk about neighborhoods, I say “low access”, and I never say a neighborhood is “the worst”.</p></div>
+  <div lang="pt"><p>Este é o slide que protege o trabalho, então vou devagar. Uma parada não é um serviço: o GTFS (General Transit Feed Specification, o formato aberto em que as empresas de transporte publicam paradas, linhas e horários programados) mostra a oferta programada, não o ônibus que realmente passou. Uma linha reta não é um caminho a pé. O ponto representativo não é onde todo mundo mora. Estimativas de pessoas dependem de uma suposição que ainda não aprovei. E o Censo e o feed de transporte têm datas diferentes.</p><p>Por isso, ao falar de bairros, uso “baixo acesso”, e nunca digo que um bairro é “o pior”.</p></div></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title-en="Governance" data-title-pt="Governança">
+ <div lang="en"><p class="phase">CRISP-DM · 6 Deployment</p><h2>Governance and privacy</h2>
+  <ul><li>Aggregated sector data; no personal data; fictional personas.</li>
+  <li>No trained model: rules and arithmetic only, so no model bias to audit; method bias is documented instead.</li>
+  <li>Every run records inputs (SHA-256), parameter status and versions.</li>
+  <li>A person reviews any figure before it leaves the repository.</li>
+  <li>LGPD (Brazil’s General Data Protection Law) and EU AI Act (European Union Artificial Intelligence Regulation) notes are references for good practice. <b>No legal-compliance claim is made.</b></li></ul></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 6 Implantação</p><h2>Governança e privacidade</h2>
+  <ul><li>Dados agregados por setor; nenhum dado pessoal; personas fictícias.</li>
+  <li>Nenhum modelo treinado: só regras e aritmética; assim, não há viés de modelo a auditar, e o viés do método é documentado.</li>
+  <li>Cada execução registra entradas (SHA-256), estado dos parâmetros e versões.</li>
+  <li>Uma pessoa revisa qualquer número antes de ele sair do repositório.</li>
+  <li>As notas de LGPD (Lei Geral de Proteção de Dados) e AI Act (Regulamento de Inteligência Artificial da União Europeia) da UE são referências de boa prática. <b>Nenhuma afirmação de conformidade legal é feita.</b></li></ul></div>
+ <aside class="notes fala">
+  <div lang="en"><p>About governance and privacy. The data are aggregated by sector, so I handle no personal data. The pipeline (the automatic sequence of steps) is rule-based, and there is no trained artificial-intelligence model. Every run records its inputs and the status of the parameters, nothing is overwritten silently and a person reviews any number before it is published.</p><p>I read the LGPD (Lei Geral de Proteção de Dados, Brazil's General Data Protection Law, Law 13,709 of 2018) and the AI Act (the European Union's Artificial Intelligence Regulation) as references for good practice. That is not a statement of legal compliance or market validation, and the status of the Brazilian AI bill was not verified.</p></div>
+  <div lang="pt"><p>Sobre governança e privacidade. Os dados são agregados por setor, então não trato dado pessoal. O pipeline (a sequência automática de passos) é baseado em regras, e não há modelo de inteligência artificial treinado. Cada execução registra as entradas e o estado dos parâmetros, nada é sobrescrito em silêncio e uma pessoa revisa qualquer número antes de ele ser publicado.</p><p>Leio a LGPD (Lei Geral de Proteção de Dados, Lei 13.709 de 2018) e o AI Act (Regulamento de Inteligência Artificial da União Europeia) como referências de boa prática. Isso não é uma declaração de conformidade legal nem de validação de mercado, e a situação do projeto de lei brasileiro de inteligência artificial não foi verificada.</p></div></aside>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title-en="Next steps" data-title-pt="Próximos passos">
+ <div lang="en"><p class="phase">CRISP-DM · 6 Deployment</p><h2>Next steps</h2>
+  <ol style="font-size:clamp(1rem,2vw,1.45rem)"><li>Run the preparation and the tests on my Mac; record what happens.</li>
+  <li>Decide the open parameters, one by one, with a written reason.</li>
+  <li>Run the pipeline; review each output by hand.</li>
+  <li>Confirm the unverified requirements with the professor.</li>
+  <li>Show the result to a few real readers before claiming usefulness.</li></ol></div>
+ <div lang="pt"><p class="phase">CRISP-DM · 6 Implantação</p><h2>Próximos passos</h2>
+  <ol style="font-size:clamp(1rem,2vw,1.45rem)"><li>Rodar a preparação e os testes no meu Mac; registrar o que acontece.</li>
+  <li>Decidir os parâmetros em aberto, um a um, com justificativa escrita.</li>
+  <li>Rodar o pipeline; revisar cada saída à mão.</li>
+  <li>Confirmar com o professor as exigências não verificadas.</li>
+  <li>Mostrar o resultado a alguns leitores reais antes de afirmar utilidade.</li></ol></div>
+ <aside class="notes fala">
+  <div lang="en"><p>The next steps are honest and short. One: run the preparation and the tests on my own computer and record the result. Two: decide each open parameter, with a written reason. Three: run the pipeline and review each output by hand. Four: confirm with the professor the requirements I have not yet verified and confirm the rail sources with CPTM (Companhia Paulista de Trens Metropolitanos, the state commuter-rail company) and the Metro. Five: show the result to real readers before claiming it is useful.</p><p>The registered project deadline is 5 December 2026.</p></div>
+  <div lang="pt"><p>Os próximos passos são honestos e curtos. Um: rodar a preparação e os testes no meu computador e registrar o resultado. Dois: decidir cada parâmetro em aberto, com justificativa escrita. Três: rodar o pipeline e revisar cada saída à mão. Quatro: confirmar com o professor as exigências que ainda não verifiquei e confirmar as fontes de trem com a CPTM (Companhia Paulista de Trens Metropolitanos, a empresa estadual dos trens) e o Metrô. Cinco: mostrar o resultado a leitores reais antes de afirmar que é útil.</p><p>O prazo registrado do projeto é 5 de dezembro de 2026.</p></div></aside>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title-en="Thank you" data-title-pt="Obrigada">
+ <div lang="en"><h1>Thank you</h1>
+  <p>São Paulo Transit Desert Mapper · FabiWay</p>
+  <p>PUC-SP · FACEI · BSc in Human-Centered AI &amp; Data Science · 2026</p>
+  <p>Author: Fabiana Campanari · Professor: Giovani Giulio Tristão Thibes Vieira</p>
+  <p class="notice">Data: IBGE (Brazilian Institute of Geography and Statistics), SPTrans (São Paulo Transporte, the city bus company), GeoSampa (City Hall map portal) (terms and dates pending). Code: MIT. Map library: MapLibre GL JS (free library for interactive maps), BSD-3-Clause.</p></div>
+ <div lang="pt"><h1>Obrigada</h1>
+  <p>São Paulo Transit Desert Mapper · FabiWay</p>
+  <p>PUC-SP · FACEI · Bacharelado em IA Centrada no Humano e Ciência de Dados · 2026</p>
+  <p>Autora: Fabiana Campanari · Professor: Giovani Giulio Tristão Thibes Vieira</p>
+  <p class="notice">Dados: IBGE (Instituto Brasileiro de Geografia e Estatística), SPTrans (São Paulo Transporte, a empresa municipal de ônibus), GeoSampa (portal de mapas da Prefeitura) (termos e datas pendentes). Código: MIT. Biblioteca de mapa: MapLibre GL JS (biblioteca livre de mapas interativos), BSD-3-Clause.</p></div>
+ <aside class="notes fala">
+  <div lang="en"><p>I close with the idea that opened this talk: the map says it is close, the sidewalk disagrees. What this project tries to do is make that disagreement visible, with numbers anyone can check and every limit in plain view.</p><p>Thank you. I am glad to take questions, and if one depends on a decision I have not made yet, I will say so clearly.</p></div>
+  <div lang="pt"><p>Fecho com a ideia que abriu: o mapa diz que é perto, a calçada discorda. O que este projeto tenta fazer é deixar essa discordância visível, com números que cada pessoa possa conferir e com todos os limites à vista.</p><p>Obrigada. Fico à disposição para perguntas, e se alguma depender de uma decisão que ainda não tomei, eu digo isso claramente.</p></div></aside>
+</section>
+
+</div>
+<aside class="panel" id="panel" aria-label="Insight"><p class="eyebrow">💡 Insight</p><p class="ptitle" id="ptitle"></p><div class="body" id="pbody"></div><p class="priv"><span lang="en">Shown in this same window: an audience sharing your screen will see it.</span><span lang="pt">Aparece nesta mesma janela: quem vê a sua tela também vê este painel.</span></p></aside>
+<div class="hud" role="toolbar" aria-label="Presentation controls / Controles da apresentação"><div class="dots" id="dots"></div><span class="sep"></span><button class="hb nav" id="prev" type="button" aria-label="Previous slide / Slide anterior" title="← Previous / Anterior">◀</button><button class="hb nav" id="next" type="button" aria-label="Next slide / Próximo slide" title="→ Next / Próximo">▶</button><button class="hb insight" id="notes" type="button" aria-pressed="false" aria-label="Show or hide the Insight panel / Mostrar ou ocultar o painel Insight" title="P">💡 Insight</button><span class="sep"></span><button class="hb" id="restart" type="button" aria-label="Restart / Reiniciar" title="R">↺</button><button class="hb" id="full" type="button" aria-label="Full screen / Tela cheia" title="F">⛶</button><button class="hb" id="theme" type="button" aria-label="Switch theme / Alternar tema" title="T">◐</button><span class="sep"></span><button class="hb" id="faqb" type="button" aria-label="Likely questions / Perguntas prováveis" title="Q">❓</button><button class="hb" id="chkb" type="button" aria-label="Checklist" title="C">✅</button><button class="hb" id="glob" type="button" aria-label="Glossary / Glossário" title="G">📖</button><span class="sep"></span><button class="hb" id="print" type="button" aria-label="Print or save as PDF / Imprimir ou salvar em PDF">PDF</button><button class="hb" id="help" type="button" aria-label="Keyboard help / Ajuda de teclado">?</button></div>
+<div class="ov" id="m-help" role="dialog" aria-modal="true"><div class="modal"><h3><span lang="en">Keyboard shortcuts</span><span lang="pt">Atalhos de teclado</span></h3><div lang="en"><p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> first/last</p><p><kbd>P</kbd> or <kbd>N</kbd> Insight panel · <kbd>L</kbd> language · <kbd>T</kbd> theme · <kbd>F</kbd> full screen · <kbd>R</kbd> restart</p><p><kbd>Q</kbd> likely questions · <kbd>C</kbd> checklist · <kbd>G</kbd> glossary · <kbd>?</kbd> this help · <kbd>Esc</kbd> close</p><p class="notice">The Insight panel appears in this same window. If you share this window with an audience, they will see them. For private notes use the printed script in <code>oral-script.md</code>.</p></div><div lang="pt"><p><kbd>→</kbd> <kbd>Espaço</kbd> próximo · <kbd>←</kbd> anterior · <kbd>Home</kbd>/<kbd>End</kbd> primeiro/último</p><p><kbd>P</kbd> ou <kbd>N</kbd> painel Insight · <kbd>L</kbd> idioma · <kbd>T</kbd> tema · <kbd>F</kbd> tela cheia · <kbd>R</kbd> reiniciar</p><p><kbd>Q</kbd> perguntas prováveis · <kbd>C</kbd> checklist · <kbd>G</kbd> glossário · <kbd>?</kbd> esta ajuda · <kbd>Esc</kbd> fechar</p><p class="notice">O painel Insight aparece nesta mesma janela. Se você compartilhar a janela, a plateia as verá. Para notas privadas use o roteiro impresso em <code>oral-script.pt-BR.md</code>.</p></div><button class="close" type="button" data-close="1"><span lang="en">Close</span><span lang="pt">Fechar</span></button></div></div><div class="ov" id="m-faq" role="dialog" aria-modal="true"><div class="modal"><h3><span lang="en">Likely questions</span><span lang="pt">Perguntas prováveis</span></h3><div lang="en"><div class="faq"><b>Why does the project not show walking minutes?</b><p>Because I have not yet approved a walking speed, and the method uses straight-line distance. Showing minutes now would invent precision.</p></div><div class="faq"><b>Is it the real trip time to Sé, Pinheiros and Barra Funda?</b><p>No. It is an exploratory straight-line benchmark. Real time needs a route-calculation program over the scheduled times, which is a next step.</p></div><div class="faq"><b>Why Grajaú and Parelheiros?</b><p>They are proposed from criteria (periphery, population, few scheduled stops, rail presence, data). The criteria will still be checked on the data and none has an approved threshold.</p></div><div class="faq"><b>Are the numbers final?</b><p>No. The totals come from an earlier run reported by the assistant Claude and have not yet been reproduced on my computer. The rankings have not been computed yet.</p></div><div class="faq"><b>Does the project use personal data or a trained AI model?</b><p>No. The data are aggregated by sector and the pipeline is rule-based. A person reviews any number before publication.</p></div><div class="faq"><b>Does this prove that someone needs a new bus or train line?</b><p>No. The solutions are hypotheses, and the effect of each one has not been measured.</p></div></div><div lang="pt"><div class="faq"><b>Por que o projeto não mostra minutos de caminhada?</b><p>Porque a velocidade de caminhada ainda não foi aprovada por mim, e o método usa distância em linha reta. Mostrar minutos agora seria inventar precisão.</p></div><div class="faq"><b>É o tempo real de viagem até a Sé, Pinheiros e Barra Funda?</b><p>Não. É um benchmark exploratório em linha reta. O tempo real exige um programa de cálculo de rotas sobre os horários programados, que é um próximo passo.</p></div><div class="faq"><b>Por que Grajaú e Parelheiros?</b><p>São propostas a partir de critérios (periferia, população, poucas paradas programadas, presença de trem, dados). Os critérios ainda serão conferidos nos dados e nenhum tem limiar aprovado.</p></div><div class="faq"><b>Os números já são finais?</b><p>Não. Os totais vêm de uma execução anterior relatada pela assistente Claude e ainda não foram reproduzidos no meu computador. Os rankings ainda não foram calculados.</p></div><div class="faq"><b>O projeto usa dados pessoais ou um modelo de IA treinado?</b><p>Não. Os dados são agregados por setor e o pipeline é baseado em regras. Uma pessoa revisa qualquer número antes da publicação.</p></div><div class="faq"><b>Isso prova que alguém precisa de uma linha nova de ônibus ou trem?</b><p>Não. As soluções são hipóteses, e o efeito de cada uma ainda não foi medido.</p></div></div><button class="close" type="button" data-close="1"><span lang="en">Close</span><span lang="pt">Fechar</span></button></div></div><div class="ov" id="m-chk" role="dialog" aria-modal="true"><div class="modal"><h3><span lang="en">Checklist before presenting</span><span lang="pt">Checklist antes de apresentar</span></h3><div lang="en"><label class="ck"><input type="checkbox"> <span>Run steps 1 to 8 of the Mac guide and record the result</span></label><label class="ck"><input type="checkbox"> <span>Open this presentation in a browser and test every button</span></label><label class="ck"><input type="checkbox"> <span>Confirm the neighborhoods and the walking speed</span></label><label class="ck"><input type="checkbox"> <span>Confirm the rail sources with CPTM and the Metro</span></label><label class="ck"><input type="checkbox"> <span>Rehearse out loud with a 15-minute timer</span></label><label class="ck"><input type="checkbox"> <span>Keep the printed script as a backup</span></label></div><div lang="pt"><label class="ck"><input type="checkbox"> <span>Rodar os passos 1 a 8 do guia para Mac e registrar o resultado</span></label><label class="ck"><input type="checkbox"> <span>Abrir esta apresentação no navegador e testar cada botão</span></label><label class="ck"><input type="checkbox"> <span>Confirmar os bairros e a velocidade de caminhada</span></label><label class="ck"><input type="checkbox"> <span>Confirmar as fontes de trem com a CPTM e o Metrô</span></label><label class="ck"><input type="checkbox"> <span>Ensaiar em voz alta, com cronômetro de 15 minutos</span></label><label class="ck"><input type="checkbox"> <span>Ter o roteiro impresso como reserva</span></label></div><button class="close" type="button" data-close="1"><span lang="en">Close</span><span lang="pt">Fechar</span></button></div></div><div class="ov" id="m-glo" role="dialog" aria-modal="true"><div class="modal"><h3><span lang="en">Glossary</span><span lang="pt">Glossário</span></h3><div lang="en"><div class="gl"><b>Census sector</b><span>The smallest area in which the Census organizes its count of residents.</span></div><div class="gl"><b>Eligible stop</b><span>A stop with enough scheduled departures in the approved service window.</span></div><div class="gl"><b>Representative point</b><span>A point inside the area that stands for it; not where everyone lives.</span></div><div class="gl"><b>Buffer</b><span>A distance circle drawn around a stop.</span></div><div class="gl"><b>Ranking</b><span>An ordered list. Here there are two, never a single score.</span></div><div class="gl"><b>Pipeline</b><span>An automatic sequence of steps, from reading the data to the result.</span></div><div class="gl"><b>Benchmark</b><span>A reference comparison, used here in an exploratory way.</span></div><div class="gl"><b>Scenario</b><span>A calculation under a proposed, unapproved parameter; never a result.</span></div><div class="gl"><b>GTFS</b><span>General Transit Feed Specification, the open format in which transit agencies publish stops, lines and scheduled times</span></div><div class="gl"><b>IBGE</b><span>Brazilian Institute of Geography and Statistics, the agency that runs the Census</span></div><div class="gl"><b>SPTrans</b><span>São Paulo Transporte, the city company that manages the buses</span></div><div class="gl"><b>CPTM</b><span>Companhia Paulista de Trens Metropolitanos, the state commuter-rail company</span></div><div class="gl"><b>GeoSampa</b><span>the São Paulo City Hall portal for maps and geographic data</span></div><div class="gl"><b>CRISP-DM</b><span>Cross-Industry Standard Process for Data Mining, the standard method for data projects, in six phases</span></div><div class="gl"><b>EPSG:31983</b><span>a code for a coordinate system in meters, SIRGAS 2000 / UTM zone 23 South, which covers the São Paulo region</span></div><div class="gl"><b>LGPD</b><span>Lei Geral de Proteção de Dados, Brazil&#x27;s General Data Protection Law, Law 13,709 of 2018</span></div><div class="gl"><b>AI Act</b><span>the European Union&#x27;s Artificial Intelligence Regulation</span></div><div class="gl"><b>v0001</b><span>the IBGE column called “Total de pessoas”, the number of residents of the sector</span></div></div><div lang="pt"><div class="gl"><b>Setor censitário</b><span>A menor área em que o Censo organiza a contagem de moradores.</span></div><div class="gl"><b>Parada elegível</b><span>Parada com partidas programadas suficientes na janela de serviço aprovada.</span></div><div class="gl"><b>Ponto representativo</b><span>Um ponto dentro da área que a resume; não é onde todos moram.</span></div><div class="gl"><b>Buffer</b><span>Círculo de distância desenhado ao redor de uma parada.</span></div><div class="gl"><b>Ranking</b><span>Lista ordenada. Aqui são dois, nunca uma nota única.</span></div><div class="gl"><b>Pipeline</b><span>Sequência automática de passos, da leitura dos dados ao resultado.</span></div><div class="gl"><b>Benchmark</b><span>Comparação de referência, usada aqui de forma exploratória.</span></div><div class="gl"><b>Cenário</b><span>Cálculo sob um parâmetro proposto e ainda não aprovado; nunca é resultado.</span></div><div class="gl"><b>GTFS</b><span>General Transit Feed Specification, o formato aberto em que as empresas de transporte publicam paradas, linhas e horários programados</span></div><div class="gl"><b>IBGE</b><span>Instituto Brasileiro de Geografia e Estatística, o órgão que realiza o Censo</span></div><div class="gl"><b>SPTrans</b><span>São Paulo Transporte, a empresa da Prefeitura que gerencia os ônibus da cidade</span></div><div class="gl"><b>CPTM</b><span>Companhia Paulista de Trens Metropolitanos, a empresa estadual dos trens</span></div><div class="gl"><b>GeoSampa</b><span>portal de mapas e dados geográficos da Prefeitura de São Paulo</span></div><div class="gl"><b>CRISP-DM</b><span>Cross-Industry Standard Process for Data Mining, o método padrão de projetos de dados, organizado em seis fases</span></div><div class="gl"><b>EPSG:31983</b><span>código de um sistema de coordenadas em metros, o SIRGAS 2000 / UTM zona 23 Sul, que cobre a região de São Paulo</span></div><div class="gl"><b>LGPD</b><span>Lei Geral de Proteção de Dados, Lei 13.709 de 2018</span></div><div class="gl"><b>AI Act</b><span>Regulamento de Inteligência Artificial da União Europeia</span></div><div class="gl"><b>v0001</b><span>coluna do IBGE chamada “Total de pessoas”, o número de moradores do setor</span></div></div><button class="close" type="button" data-close="1"><span lang="en">Close</span><span lang="pt">Fechar</span></button></div></div>
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var current = 0, root = document.documentElement;
+  var TE = ["The problem", "Purpose and questions", "Who and why different", "Why these areas", "Data", "Method", "Decisions", "Evidence", "Territory sheet", "Benchmark and proposal", "Tools", "Limits", "Governance", "Next steps", "Close"], TP = ["O problema", "Propósito e perguntas", "Para quem e o que muda", "Por que estas áreas", "Dados", "Método", "Decisões", "Evidências", "Ficha do território", "Benchmark e proposta", "Ferramentas", "Limites", "Governança", "Próximos passos", "Encerramento"];
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage may be blocked */ } }
+  var dots = document.getElementById('dots');
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.addEventListener('click', function () { show(i); });
+    dots.appendChild(b);
+  });
+  function setLang(l) {
+    root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+    document.title = l === 'pt' ? 'São Paulo Transit Desert Mapper — apresentação' : 'São Paulo Transit Desert Mapper — presentation';
+    safeSet('tdm-lang', l); fillPanel();
+  }
+  function setTheme(t) { root.setAttribute('data-theme', t); safeSet('tdm-theme', t); }
+  function fillPanel() {
+    var lang = root.getAttribute('data-lang');
+    var f = slides[current].querySelector('.fala [lang="' + lang + '"]');
+    document.getElementById('pbody').innerHTML = f ? f.innerHTML : '';
+    document.getElementById('ptitle').textContent = (current + 1) + '. ' + (lang === 'pt' ? TP : TE)[current];
+  }
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === current); });
+    var d = dots.children; for (var k = 0; k < d.length; k++) { d[k].classList.toggle('on', k === current); }
+    document.getElementById('count').textContent = String(current + 1).padStart(2, '0');
+    document.getElementById('prog').style.width = ((current + 1) / slides.length * 100) + '%';
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === slides.length - 1;
+    if (history.replaceState) { history.replaceState(null, '', '#' + (current + 1)); }
+    slides[current].scrollTop = 0; fillPanel();
+  }
+  function togglePanel() {
+    var on = document.body.classList.toggle('panel-open');
+    document.getElementById('notes').setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.getElementById('notes').classList.toggle('on', on);
+  }
+  function toggleLang() { setLang(root.getAttribute('data-lang') === 'en' ? 'pt' : 'en'); }
+  function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }
+  function toggleFull() { if (document.fullscreenElement) { document.exitFullscreen(); } else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); } }
+  function openM(id) { closeM(); document.getElementById(id).classList.add('open'); }
+  function closeM() { var o = document.querySelectorAll('.ov.open'); for (var k = 0; k < o.length; k++) { o[k].classList.remove('open'); } }
+  function anyOpen() { return !!document.querySelector('.ov.open'); }
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('lang').addEventListener('click', toggleLang);
+  document.getElementById('notes').addEventListener('click', togglePanel);
+  document.getElementById('restart').addEventListener('click', function () { show(0); });
+  document.getElementById('full').addEventListener('click', toggleFull);
+  document.getElementById('theme').addEventListener('click', toggleTheme);
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.getElementById('help').addEventListener('click', function () { openM('m-help'); });
+  document.getElementById('faqb').addEventListener('click', function () { openM('m-faq'); });
+  document.getElementById('chkb').addEventListener('click', function () { openM('m-chk'); });
+  document.getElementById('glob').addEventListener('click', function () { openM('m-glo'); });
+  document.getElementById('tl').addEventListener('click', function (e) {
+    var r = e.currentTarget.getBoundingClientRect(); show(Math.round((e.clientX - r.left) / r.width * (slides.length - 1)));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.ov'), function (o) {
+    o.addEventListener('click', function (e) { if (e.target === o || (e.target.getAttribute && e.target.getAttribute('data-close'))) { closeM(); } });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+    var k = e.key;
+    if (k === 'Escape') { closeM(); return; }
+    if (anyOpen()) { return; }
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); show(current + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(current - 1); }
+    else if (k === 'Home') { show(0); }
+    else if (k === 'End') { show(slides.length - 1); }
+    else if (k === 'n' || k === 'N' || k === 'p' || k === 'P') { togglePanel(); }
+    else if (k === 'l' || k === 'L') { toggleLang(); }
+    else if (k === 't' || k === 'T') { toggleTheme(); }
+    else if (k === 'f' || k === 'F') { toggleFull(); }
+    else if (k === 'r' || k === 'R') { show(0); }
+    else if (k === 'q' || k === 'Q') { openM('m-faq'); }
+    else if (k === 'c' || k === 'C') { openM('m-chk'); }
+    else if (k === 'g' || k === 'G') { openM('m-glo'); }
+    else if (k === '?') { openM('m-help'); }
+  });
+  var ts = null;
+  document.addEventListener('touchstart', function (e) { ts = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (ts === null) { return; } var dx = ts - e.changedTouches[0].clientX; ts = null;
+    if (Math.abs(dx) > 60) { show(current + (dx > 0 ? 1 : -1)); }
+  }, { passive: true });
+  var saved = safeGet('tdm-lang');
+  setLang(saved === 'pt' ? 'pt' : 'en');  // English is the default
+  setTheme(safeGet('tdm-theme') === 'light' ? 'light' : 'dark');
+  var fromHash = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isNaN(fromHash) ? 0 : fromHash - 1);
+})();
+</script>
+</body>
+</html>
