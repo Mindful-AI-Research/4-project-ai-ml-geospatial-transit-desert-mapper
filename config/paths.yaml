@@ -1,0 +1,18 @@
+# Paths relative to the repository root. Raw data is never modified.
+raw:
+  ibge_gpkg: data/raw/IBGE/SP_setores_CD2022.gpkg            # extracted from the data-v1 release archive (not in Git)
+  sptrans_gtfs: data/raw/SPTrans/sptrans_gtfs.zip            # present in Git
+  artesp_gtfs: data/raw/artesp/artesp_gtfs.zip               # release data-artesp-2026-11-09 (not used by default)
+  osm_pbf: data/raw/osm/sudeste-261108.osm.pbf               # release data-osm-sudeste-2026-11-08 (not used by default)
+processed:
+  sectors_gpkg: data/processed/ibge_sectors_sao_paulo_epsg31983.gpkg   # written by src/data/prepare_ibge.py
+  sectors_layer: sectors_sao_paulo
+  metrics_gpkg: data/processed/sector_metrics_epsg31983.gpkg
+  metrics_layer: sector_metrics
+  metrics_csv: data/processed/sector_metrics.csv
+  map_html: data/processed/map/index.html
+reports:
+  audit_dir: reports/audit
+  metrics_dir: reports/metrics
+  rankings_dir: reports/rankings
+  exploratory_dir: reports/exploratory

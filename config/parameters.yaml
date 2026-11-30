@@ -1,0 +1,49 @@
+# Methodological parameters of the São Paulo Transit Desert Mapper.
+#
+# A parameter is usable ONLY when: status: approved, value is not null and approved_on is filled
+# (YYYY-MM-DD). Otherwise every operation that depends on it stops with a clear message.
+# There are no default values. Candidate values below are written as comments only.
+# Approved decisions that need no parameter (municipality scope, v0001 > 0 eligibility,
+# two separate rankings, zeros preserved) are fixed in code and documented in docs/.
+schema_version: 1
+parameters:
+  served_threshold_m:
+    description: "Maximum radial distance (meters) for a representative point to count as served. Candidates, not decisions: 400, 500, 800, 1000."
+    value: null
+    status: pending
+    approved_on: null
+  distance_boundary:
+    description: "Whether a distance exactly equal to the threshold counts as served ('inclusive') or not ('exclusive')."
+    value: null
+    status: pending
+    approved_on: null
+  service_window:
+    description: "GTFS service date and time band: {service_date: YYYY-MM-DD, start: HH:MM:SS, end: HH:MM:SS}. End is exclusive; times may exceed 24:00:00."
+    value: null
+    status: pending
+    approved_on: null
+  frequency_role:
+    description: "Role of frequency in eligibility of a stop: {min_departures_per_stop: integer >= 1} departures inside the window."
+    value: null
+    status: pending
+    approved_on: null
+  walking_speed_kmh:
+    description: "Assumed average walking speed (km/h). Candidates, not decisions: 3.6, 4.8, 5.4. Without it, minutes are not computed."
+    value: null
+    status: pending
+    approved_on: null
+  uniform_distribution_hypothesis:
+    description: "Hypothesis that people are uniformly distributed over the area of each sector (needed to estimate people by area fraction). true or false."
+    value: null
+    status: pending
+    approved_on: null
+  ranking_distance_basis:
+    description: "Distance basis for the accessibility ranking. Only 'radial' (straight line) is implemented."
+    value: null
+    status: pending
+    approved_on: null
+  ranking_tie_breakers:
+    description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}. Proposed in docs, not approved."
+    value: null
+    status: pending
+    approved_on: null
