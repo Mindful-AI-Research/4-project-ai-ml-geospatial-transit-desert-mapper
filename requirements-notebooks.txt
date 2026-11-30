@@ -1,0 +1,4 @@
+# Optional: to open and run the notebooks in notebooks/.
+-r requirements.txt
+jupyterlab>=4.0
+ipykernel>=6.0
