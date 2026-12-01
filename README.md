@@ -8,14 +8,20 @@
 <br><br>
 
 
-<!-- ======================================= Start Title ======================================= -->
+
+<!-- ======================================= Start Title =======================================
+
+<p align="center">
+  <img src="assets/brand/logo-horizontal.svg" alt="São Paulo Transit Desert Mapper logo" width="520">
+</p>
+ -->
+
+
 
 <img width="1040" height="150" alt="Image" src="https://github.com/user-attachments/assets/88ffa36d-0bb0-4d83-9463-89254ec3293c" />
 
 
-
-#### <p align="center">CRISP-DM product on bus-access inequality in São Paulo: IBGE Census 2022 × SPTrans GTFS, sector by sector. Rule-based index + spatial-CV model benchmark, read through Peircean semiotics.
-</p>
+#### <p align="center">CRISP-DM product on bus-access inequality in São Paulo: IBGE Census 2022 × SPTrans GTFS, sector by sector. Technical project: São Paulo Transit Desert Mapper. App prototype: FabiWay.</p>
 
 <br><br>
 
@@ -31,11 +37,14 @@
 
 ### <p align="center">⚡</p>
 
+
 <br>
 
-#
+<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
 
 <br><br>
+<!-- ========= END TEASER ========= -->
 <!-- ========= END TEASER ========= -->
 
 
@@ -51,8 +60,6 @@
 
 <br><br>    
 <!-- ========= END SPONSOR BADGE ========= -->
-
-
 
 <!-- =========  START PUC HEADER GIF ========= -->
 <p align="center">
@@ -109,6 +116,27 @@
 
 
 
+<p align="center">
+  <img src="assets/brand/logo-horizontal.svg" alt="São Paulo Transit Desert Mapper logo" width="520">
+</p>
+
+<p align="center">
+  <img src="assets/brand/title.svg" alt="São Paulo Transit Desert Mapper" width="860">
+</p>
+
+#### <p align="center">CRISP-DM product on bus-access inequality in São Paulo: IBGE Census 2022 × SPTrans GTFS, sector by sector. Technical project: São Paulo Transit Desert Mapper. App prototype: FabiWay.</p>
+
+###### <p align="center"><em>The map says it's close. The sidewalk disagrees.</em></p>
+
+<p align="center"><img src="assets/brand/divider.svg" alt="" width="640"></p>
+
+<p align="center">
+  <a href="https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app"><img src="assets/badges/en/big-streamlit-app.svg" alt="Streamlit app: read-only prototype, runs locally"></a>
+  <a href="presentation/index.html"><img src="assets/badges/en/big-html-presentation.svg" alt="HTML presentation: 15 slides, Insight panel, EN/PT, offline"></a>
+  <a href="report/"><img src="assets/badges/en/big-pdf-report.svg" alt="PDF technical report: 3 pages, EN and PT"></a>
+  <a href="src/transit_deserts/map_export.py"><img src="assets/badges/en/big-interactive-map.svg" alt="Interactive map: MapLibre GL JS, one offline HTML file"></a>
+  <a href="docs/data-validation.md"><img src="assets/badges/en/big-data-validation.svg" alt="Data validation record"></a>
+</p>
 
 
 
