@@ -91,13 +91,13 @@ Values are preserved without imputation. These sectors stay in territorial cover
 | Method | Shapely 2.2.0 `is_valid` on the source geometries of the 27,301 sectors; `explain_validity` for reasons |
 | Result | All `Polygon`. 0 empty or null. 27,298 valid; 3 invalid, all "Ring Self-intersection": `355030842000772`, `355030857000168`, `355030858000491` |
 | Repair | None applied (`geometry_repaired` = false in the report) |
-| Pending | Decide treatment (for example `make_valid` as a documented derived step, or exclusion with a count). No repair attempt has been executed. No authorization of a repair attempt appears in the messages received by the review environment; a repair attempt, once authorized, still needs review and explicit acceptance of its result |
+| Pending | Decide treatment. A repair attempt on a derived copy was authorized once, postponed and **not executed**; it is now **suspended** and needs a specific new authorization. Any future attempt still needs review and explicit acceptance of its result. Meanwhile `src/transit_deserts` never repairs: these sectors get `NaN` territorial coverage and a flag |
 
 ### 1.7 Prepared subset
 
 `src/data/prepare_ibge.py` filters `CD_MUN` = `3550308`, keeps all original attribute columns, reprojects EPSG:4674 to EPSG:31983, writes
 `data/processed/ibge_sectors_sao_paulo_epsg31983.gpkg` and `data/processed/ibge_sectors_sao_paulo_report.json`, and refuses to overwrite.
-Re-reading the output: 27,301 rows, EPSG:31983. Prepared in the review environment; applied to the repository only when the owner adds the files.
+Re-reading the output: 27,301 rows, EPSG:31983. Prepared and run in the review environment (earlier run reported by Claude); applied to the repository only when the owner adds the files. Local reproduction on the Mac pending: prepare_ibge.py not executed by the user.
 
 ## 2. SPTrans GTFS audit
 
