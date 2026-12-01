@@ -1,6 +1,6 @@
 # Metodologia do São Paulo Transit Desert Mapper
 
-Versão consolidada de 2026-11-20. O caminho `docs/methodology_proposal_pt.md` é mantido por enquanto para não quebrar referências.
+Versão consolidada de 2026-11-20, atualizada em 2026-11-23 (decisões aprovadas e estado do código). Espelho em inglês: `methodology_proposal_pt.en.md`. O caminho `docs/methodology_proposal_pt.md` é mantido por enquanto para não quebrar referências.
 
 Aviso analítico: "Índice analítico baseado em dados abertos e em limiares escolhidos pelo grupo. Não mede a qualidade do serviço nem substitui diagnóstico de campo."
 
@@ -12,8 +12,8 @@ Aviso para tempo e rotas: "Tempo de caminhada estimado com velocidade média ass
 |---|---|
 | Decisões aprovadas pela autora | (1) Direção C: análise populacional como resultado principal e cobertura territorial como comparação. (2) Escopo: município inteiro de São Paulo, setores urbanos e rurais, sem excluir categorias automaticamente. (3) Zeros preservados, sem imputação, rotulados "população registrada igual a zero", fora do ranking de pessoas afetadas e dentro do diagnóstico territorial e da auditoria. (4) Elegibilidade inicial dos rankings populacionais: `v0001` > 0, sem corte adicional; avaliar a sensibilidade antes de propor qualquer corte. (5) Dois rankings separados, sem pesos combinados |
 | Procedimentos executados no ambiente de revisão do Claude | Download e inspeção do arquivo do IBGE; leitura do dicionário; checagens de consistência; teste de validade geométrica; auditoria do GTFS; execução de `src/data/prepare_ibge.py` (município 3550308, 27.301 setores, EPSG:31983). Detalhes e limites em `docs/data-validation.md` |
-| Alterações ainda não aplicadas ao repositório | Todos os arquivos preparados nesta etapa: `docs/data-validation.md`, este documento, `data/raw/IBGE/README.md`, `assets/dataset-sources-and-downloads.md`, `src/data/prepare_ibge.py`, o relatório JSON e o subconjunto em `data/processed/` (que o script recria) |
-| Propostas pendentes de aprovação | Limiar de "atendido"; velocidade de caminhada; janela de serviço do GTFS; distância radial como base; hipótese de distribuição uniforme para estimar pessoas; desempates dos rankings; tratamento das 3 geometrias inválidas; qualquer corte adicional por população pequena |
+| Alterações ainda não aplicadas ao repositório | Todos os arquivos preparados: documentos, `src/data/prepare_ibge.py` (inalterado), o relatório JSON e o código novo em `src/transit_deserts/`, `config/`, `tests/`, `app/`, `notebooks/`. O subconjunto em `data/processed/` não é versionado: o script o recria. Reprodução local no Mac pendente: prepare_ibge.py não executado pela usuária. Os testes foram escritos, não executados |
+| Propostas pendentes de aprovação | Limiar de "atendido"; velocidade de caminhada; janela de serviço do GTFS; distância radial como base; hipótese de distribuição uniforme para estimar pessoas; desempates dos rankings; tratamento das 3 geometrias inválidas (reparo suspenso; exige autorização específica). Nenhum corte adicional por população pequena será proposto sem pedido explícito da autora |
 | Pendente de dado ou verificação | Total primário do IBGE (versão e data de referência); data e completude do feed GTFS; data e licença do GeoSampa; ARTESP e OSM ainda não baixados |
 
 ## 2. Origem das exigências (o que está e o que não está verificado)
@@ -89,7 +89,7 @@ Os valores originais são preservados; não há imputação. O significado de um
 Rankings (aprovado): elegibilidade `v0001` > 0, sem corte adicional na versão inicial; a população do setor aparece ao lado do indicador de acesso; dois rankings separados e sem pesos.
 - Ranking por pior acessibilidade: maior distância do ponto representativo até a parada elegível mais próxima.
 - Ranking por maior número estimado de pessoas afetadas: maiores estimativas de pessoas desassistidas (R4); existe somente se a hipótese da seção 7 for aprovada.
-- Antes de propor qualquer corte por população pequena, avaliar a sensibilidade dos rankings; esse efeito ainda não foi medido e nada é presumido sobre ele.
+- Nenhum corte adicional por população pequena faz parte do método. Ele só será considerado se a autora pedir explicitamente; a sensibilidade pode ser vista como diagnóstico exploratório, sem alterar a elegibilidade aprovada.
 - Desempates (PROPOSTA, a definir antes de executar os rankings): no ranking por acessibilidade, distância decrescente, depois `v0001` decrescente, depois `CD_SETOR` crescente; no ranking por pessoas afetadas, estimativa decrescente, depois distância decrescente, depois `CD_SETOR` crescente. Reportar os dez primeiros de cada ranking e os empates na fronteira.
 
 ## 9. Geometrias
@@ -97,7 +97,7 @@ Rankings (aprovado): elegibilidade `v0001` > 0, sem corte adicional na versão i
 | Etapa | Estado |
 |---|---|
 | Identificadas | 3 geometrias inválidas (autointersecção de anel): `355030842000772`, `355030857000168`, `355030858000491`. Nenhuma vazia |
-| Tentativa de reparo controlado autorizada | Não consta nas mensagens que recebi. Se foi autorizada, registrar a data e o escopo |
+| Tentativa de reparo controlado | Autorizada uma vez para uma cópia derivada, adiada e não executada. **Suspensa**: exige nova autorização específica da autora |
 | Reparo executado | Não. Nenhum reparo foi aplicado (`geometry_repaired` = false no relatório) |
 | Resultado aceito ou separado para revisão | Não aplicável até haver tentativa. A autorização de uma tentativa não é aprovação de nenhum resultado: cada reparo precisa de revisão (área antes e depois, setor, `v0001`) e de aceite explícito, ou o setor é separado para revisão |
 
@@ -118,3 +118,10 @@ Resultados detalhados em `docs/data-validation.md`.
 
 Parada não é serviço; GTFS é oferta programada e não operação observada; linha reta não é caminho a pé; o Censo 2022 e os feeds de transporte têm datas diferentes; setores têm tamanhos muito diferentes; paradas de ônibus podem estar duplicadas por sentido; metrô e trem do GTFS (109 e 104 paradas) diferem das estações do GeoSampa (94 e 109) e não devem ser unidos por proximidade. Em textos sobre bairros, usar "baixo acesso". Apenas personas fictícias; nenhum dado pessoal.
 
+## 12. Próximas ações
+
+1. Autora: aprovar (ou alterar) limiar, velocidade, janela de serviço, a distância radial como base, a hipótese uniforme e os desempates.
+2. Autora: decidir o tratamento das 3 geometrias inválidas e enviar o total primário do IBGE (tabela, versão e data de referência).
+3. Autora: confirmar com o professor as exigências não verificadas da seção 2.
+4. Implementação, após aprovação: A, B e R2 em EPSG:31983; depois R3, R4 (se aprovada a hipótese) e os rankings com sensibilidade.
+5. Espelho em inglês: `docs/methodology_proposal_pt.en.md` (convenção de sufixo; não são criadas pastas de idioma com emoji).
