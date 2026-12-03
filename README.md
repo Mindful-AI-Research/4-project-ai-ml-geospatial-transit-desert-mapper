@@ -192,8 +192,10 @@
 <br><br>
 <!-- ========= END MAIN REPO / Projects REFERENCES ========= -->
 
-<!-- ========= START Project at a Glance ========= -->
+<!--
+<!-- ========= START Project at a Glance ========= 
 <a id="project-at-a-glance"></a>
+
 ## [Project at a Glance]()
 
 <br>
@@ -216,17 +218,17 @@
 
 <p align="center"><sub>🟢 <b>Green</b> — what it does and what was found &nbsp;·&nbsp; 🟡 <b>Yellow</b> — limits and care when interpreting &nbsp;·&nbsp; 🔴 <b>Red</b> — what must not be misread</sub></p>
 
+<br><br>
 <!-- ========= END Project at a Glance ========= -->
 
-<br><br>
+
+
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
 
 <br><br>
 
-
-<br>
 
 ## Table of contents
 
@@ -244,13 +246,10 @@
 12. [Documentation index](#documentation-index)
 13. [Credits, licences and contact](#credits-licences-and-contact)
 
-<br>
 
+<br><br>
 
-
-
-
-<!-- ========= START TEASER =
+<!-- ========= START TEASER --->
 
 ## What this is
 
@@ -260,6 +259,9 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 - Two results that are **not** equivalent: **A** (is the sector's representative point within the approved distance of an eligible stop?) and **B** (fraction of the sector area covered by the union of stop buffers).
 - Two **separate** rankings, with **no combined score** and no weights: worst accessibility, and most estimated people affected.
 - Every method choice that the author has not approved stays `pending` in `config/parameters.yaml`. The code blocks only the step that depends on it and says why. **No number is guessed.**
+
+
+<br><br>
 
 > Analytical result based on open data and on parameters approved by the author. It does not measure service quality and does not replace field assessment.
 
@@ -271,9 +273,16 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 
 <p align="center"><img src="assets/brand/divider.svg" alt="" width="640"></p>
 
+
+
+<br><br>
+
+
 ## Quick start (Mac)
 
 The full, step-by-step guide for people without terminal experience is [`docs/mac-guide.md`](docs/mac-guide.md). The short version, from the repository folder:
+
+<br>
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
@@ -282,15 +291,13 @@ python -m pytest                     # unit + integration on synthetic data
 python -m transit_deserts status     # which parameters are approved
 ```
 
-None of these commands has been run by the author of this package. They are prepared.
-
-<br>
+<br><br>
 
 ## Guiding questions
 
 **What the project does.** For each census sector of São Paulo, it shows how far the sector is from bus stops with scheduled service and how many people live there. **The problem it addresses:** low access to scheduled public transport is usually told in one distance sentence, which hides how many people are affected and what a map leaves out.
 
-The professor's seven questions are answered as a **case study inside the municipal analysis** (proposed areas: **Grajaú**, main, and **Parelheiros**, contrast; the author confirms them). Full detail, sources and missing inputs: [`docs/professor-questions.md`](docs/professor-questions.md).
+The prtoject seven questions are answered as a **case study inside the municipal analysis** (proposed areas: **Grajaú**, main, and **Parelheiros**, contrast; the author confirms them). Full detail, sources and missing inputs: [`docs/professor-questions.md`](docs/professor-questions.md).
 
 | # | Question | Where it stands | Status |
 |---|---|---|---|
