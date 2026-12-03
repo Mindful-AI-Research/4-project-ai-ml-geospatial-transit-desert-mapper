@@ -255,10 +255,19 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 - Two **separate** rankings, with **no combined score** and no weights: worst accessibility, and most estimated people affected.
 - Every method choice that the author has not approved stays `pending` in `config/parameters.yaml`. The code blocks only the step that depends on it and says why. **No number is guessed.**
 
+<br>
 
-<br><br>
-
+> [!NOTE]
 > Analytical result based on open data and on parameters approved by the author. It does not measure service quality and does not replace field assessment.
+
+
+<br><br>  
+
+
+### <p align="center"><sub><em>CRISP-DM phases mapped to what exists in this repository (written, not yet run end to end).</em></sub></p>
+
+<p align="center"><img src="assets/figures/en/crispdm.svg" alt="CRISP-DM figure" width="900"></p>
+
 
 <br><br>  
 
@@ -268,12 +277,7 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 
 
 
-<br><br>  
 
-
-<p align="center"><sub><em>CRISP-DM phases mapped to what exists in this repository (written, not yet run end to end).</em></sub></p>
-
-<p align="center"><img src="assets/figures/en/crispdm.svg" alt="CRISP-DM figure" width="900"></p>
 
 
 <br><br>  
