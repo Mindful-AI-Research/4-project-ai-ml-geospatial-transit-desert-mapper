@@ -269,11 +269,19 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 
 > Analytical result based on open data and on parameters approved by the author. It does not measure service quality and does not replace field assessment.
 
+<br><br>  
+
 <p align="center"><img src="assets/figures/en/pipeline.svg" alt="Pipeline figure" width="900"></p>
 <p align="center"><sub><em>Pipeline from open data to map, app and report. Blocked steps wait for the author’s approval.</em></sub></p>
 
+
+<br><br>  
+
 <p align="center"><img src="assets/figures/en/crispdm.svg" alt="CRISP-DM figure" width="900"></p>
 <p align="center"><sub><em>CRISP-DM phases mapped to what exists in this repository (written, not yet run end to end).</em></sub></p>
+
+
+<br><br>  
 
 <p align="center"><img src="assets/brand/divider.svg" alt="" width="640"></p>
 
