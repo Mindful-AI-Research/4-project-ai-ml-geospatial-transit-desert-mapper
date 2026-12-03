@@ -1,0 +1,10 @@
+{
+  "served_threshold_m": "approved",
+  "distance_boundary": "approved",
+  "service_window": "approved",
+  "frequency_role": "approved",
+  "walking_speed_kmh": "pending",
+  "uniform_distribution_hypothesis": "approved",
+  "ranking_distance_basis": "approved",
+  "ranking_tie_breakers": "approved"
+}

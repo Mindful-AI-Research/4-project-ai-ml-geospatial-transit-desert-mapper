@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-01T10:12:11+00:00",
+  "source_project": "São Paulo Transit Desert Mapper",
+  "files_copied": [
+    "map/index.html",
+    "ranking_accessibility.csv",
+    "ranking_people_affected.csv",
+    "rankings_status.json"
+  ],
+  "disclaimer": "Analytical result based on open data and on parameters approved by the author. It does not measure service quality and does not replace field assessment."
+}

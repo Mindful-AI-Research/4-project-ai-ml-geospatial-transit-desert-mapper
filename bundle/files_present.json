@@ -1,0 +1,10 @@
+{
+  "raw.ibge_gpkg": true,
+  "raw.sptrans_gtfs": true,
+  "raw.artesp_gtfs": false,
+  "raw.osm_pbf": true,
+  "processed.sectors_gpkg": true,
+  "processed.metrics_gpkg": true,
+  "processed.metrics_csv": true,
+  "processed.map_html": true
+}
