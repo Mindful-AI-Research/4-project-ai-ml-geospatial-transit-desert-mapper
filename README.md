@@ -153,9 +153,6 @@
 > All sensitive content remains protected in private repositories when required.
 >
 
-<br>
-
-#
 
 <br><br><br>
 
@@ -228,12 +225,6 @@
 
 
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
-
-
-<br><br>
-
-
 ## Table of contents
 
 1. [What this is](#what-this-is)
@@ -271,14 +262,18 @@ An analysis of how far each census sector of the **whole municipality of São Pa
 
 <br><br>  
 
-<p align="center"><img src="assets/figures/en/pipeline.svg" alt="Pipeline figure" width="900"></p>
 <p align="center"><sub><em>Pipeline from open data to map, app and report. Blocked steps wait for the author’s approval.</em></sub></p>
+
+<p align="center"><img src="assets/figures/en/pipeline.svg" alt="Pipeline figure" width="900"></p>
+
 
 
 <br><br>  
 
-<p align="center"><img src="assets/figures/en/crispdm.svg" alt="CRISP-DM figure" width="900"></p>
+
 <p align="center"><sub><em>CRISP-DM phases mapped to what exists in this repository (written, not yet run end to end).</em></sub></p>
+
+<p align="center"><img src="assets/figures/en/crispdm.svg" alt="CRISP-DM figure" width="900"></p>
 
 
 <br><br>  
