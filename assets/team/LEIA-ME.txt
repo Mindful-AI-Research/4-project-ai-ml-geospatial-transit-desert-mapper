@@ -1,0 +1,4 @@
+Slide 2 (equipe): usa o GIF da página inteira.
+  assets/team/our_team.gif   (1920x1080, 241 quadros, já enviado)
+Pasta final esperada:  presentation/index.html  +  assets/team/our_team.gif  +  assets/audio/interstellar-deep-house.mp3
+Se o GIF não for encontrado, o slide mostra um aviso.
