@@ -168,11 +168,13 @@
 >
 > This repository is part of the main ecosystem:
 >
-> ## 🧠 AI/ML ✦ Neural Networks  ✦ Hub   ✦
+> ## 🎯 Data Science & AI/ML ✦ Model Evaluation, Benchmarking & Selection  ✦ Research & Consulting HubResearch & Consulting Hub
+>
+>  Data Science & AI/ML Model Evaluation, Benchmarking & Selection - Research & Consulting Hub
 >
 > Explore the complete collection of projects, notebooks, research materials, analyses and interactive applications available in the central repository:
 >
-> 🔗 **[AI/ML ✦ Neural Networks ✦ Hub](https://github.com/Mindful-AI-Research/1-ai-ml_neural-networks_hub)**
+> 🔗 **[Data Science & AI/ML-Model Evaluation, Benchmarking & Selection Research & Consulting - Hub](https://github.com/Mindful-AI-Research/1-ai-ml-model-evaluation-benchmarking-selection-consulting)**
 >
 > #
 >
