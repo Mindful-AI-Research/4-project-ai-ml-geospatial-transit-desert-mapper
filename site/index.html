@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FabiWay — presentation</title>
-<!-- v2 · Single file, no framework and no build step. The only outside request is Google Fonts (falls back to system fonts when offline). The music is the separate file interstellar-deep-house.mp3, kept next to this HTML at the repository root (GitHub Pages); it plays only when the user presses the music button (paused by default). -->
+<!-- v2 · Single file, no framework and no build step. The only outside request is Google Fonts (falls back to system fonts when offline). The music is the separate file Superman__2025__Theme_Epic_Trailer_Version.mp3, kept next to this HTML in the same folder (site/); it plays only when the user presses the music button (paused by default). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500&family=Montserrat+Alternates:ital,wght@1,600&display=swap">
@@ -433,7 +433,7 @@ html[data-theme="light"] .tc,html[data-theme="light"] .pipe5 .pn{background:line
  function lang(){return root.getAttribute('data-lang')}
  function labelMusic(){var pt=lang()==='pt';$('go').textContent=musicOn?(pt?'Música ligada':'Music on'):(pt?'Tocar música':'Play music');$('music').textContent=musicOn?'🔊':'🔇';$('music').classList.toggle('on',musicOn);$('music').classList.toggle('lime',musicOn);$('go').classList.toggle('on',musicOn);$('music').setAttribute('aria-pressed',musicOn?'true':'false')}
  function setMusic(on){musicOn=on;labelMusic()}
- function musicUrl(){return 'interstellar-deep-house.mp3'}
+ function musicUrl(){return 'Superman__2025__Theme_Epic_Trailer_Version.mp3'}
  function startMusic(){aud.volume=.6;if(!aud.getAttribute('src')){aud.src=musicUrl()}var p=aud.play();if(p&&p.then){p.then(function(){setMusic(true)}).catch(function(){aud.removeAttribute('src');aud.load();setMusic(false);song.click()})}}
  function toggleMusic(){if(musicOn){aud.pause();setMusic(false)}else{startMusic()}}
  song.addEventListener('change',function(){var f=song.files&&song.files[0];if(!f)return;aud.src=URL.createObjectURL(f);aud.volume=.6;aud.play().then(function(){setMusic(true)}).catch(function(){setMusic(false)})});
