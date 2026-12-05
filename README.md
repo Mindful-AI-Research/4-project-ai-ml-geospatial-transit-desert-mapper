@@ -173,15 +173,23 @@
 > Explore the complete collection of projects, notebooks, research materials, analyses and interactive applications available in the central repository:
 >
 > 🔗 **[Data Science & AI/ML-Model Evaluation, Benchmarking & Selection Research & Consulting - Hub](https://github.com/Mindful-AI-Research/1-ai-ml-model-evaluation-benchmarking-selection-consulting)**
+> <br>
 >
 > #
 >
+> <br>
 > ###  Related Project in this Series:
 >
 > 🔗 **[Project 1 ·Cross-validation, nested CV, grid/random search and AutoML](https://github.com/Mindful-AI-Research/2-ai-ml-model-validation-and-hyperparameter-optimization)**
 >
 > A research repository on ML model evaluation, benchmarking, hyperparameter tuning, and leakage-safe validation.
-
+> #
+>
+> ###  Related Project in this Series:
+>
+> 🔗 **[Project 3 · FabiWay app]((https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app)
+>
+> Read-only viewer of the São Paulo Transit Desert Mapper outputs: bus-access inequality by census sector (IBGE Census 2022 × SPTrans GTFS).
 
 
 <br><br>
