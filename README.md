@@ -187,7 +187,7 @@
 >
 > ###  Related Project in this Series:
 >
-> 🔗 **[Project 3 · FabiWay app]((https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app)
+> 🔗 **[Project 3 · FabiWay app](https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app)
 >
 > Read-only viewer of the São Paulo Transit Desert Mapper outputs: bus-access inequality by census sector (IBGE Census 2022 × SPTrans GTFS).
 
