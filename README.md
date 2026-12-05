@@ -168,9 +168,7 @@
 >
 > This repository is part of the main ecosystem:
 >
-> ## 🎯 Data Science & AI/ML ✦ Model Evaluation, Benchmarking & Selection  ✦ Research & Consulting HubResearch & Consulting Hub
->
->  Data Science & AI/ML Model Evaluation, Benchmarking & Selection - Research & Consulting Hub
+> ## 🎯 Data Science & AI/ML ✦ Model Evaluation, Benchmarking & Selection  ✦ Research & Consulting Hub
 >
 > Explore the complete collection of projects, notebooks, research materials, analyses and interactive applications available in the central repository:
 >
@@ -180,9 +178,9 @@
 >
 > ###  Related Project in this Series:
 >
-> 🔗 **[AI/ML Project 1 · Computer Vision · EMNIST Vision Intelligence](https://github.com/Mindful-AI-Assistants/2-project-ai-ml-emnist-vision-intelligence)**
+> 🔗 **[Project 1 ·Cross-validation, nested CV, grid/random search and AutoML](https://github.com/Mindful-AI-Research/2-ai-ml-model-validation-and-hyperparameter-optimization)**
 >
-> A deep learning system for handwritten character recognition using PyTorch and Streamlit.
+> A research repository on ML model evaluation, benchmarking, hyperparameter tuning, and leakage-safe validation.
 
 
 
