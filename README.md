@@ -37,18 +37,15 @@
 ###### <p align="center"> <em> We're the unresolved issue.</em> 🙃 </p>
 
 ### <p align="center">⚡</p>
-
 <!-- ========= END TEASER ========= -->
 
-<br>
+<br><br>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
 <br><br><br>
 
-
 <!-- ======================================= Start Note ==================================== -->
-
 > [!NOTE]
 > 
 > **Part of one project, two repositories.** This repository, **Transit Desert Mapper**, holds the analysis, data pipeline (IBGE Census 2022 × SPTrans GTFS), rule-based index and spatial-CV benchmark. <br>
@@ -57,6 +54,10 @@
 <!-- ===================== End Note ======================================= -->
 
 <br><br><br><br>
+
+<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
+<br><br><br>
 
 <!-- ======================================= Start badges ======================================= -->
 <p align="center">
