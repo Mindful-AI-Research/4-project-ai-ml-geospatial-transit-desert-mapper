@@ -25,26 +25,30 @@
 
 <br><br>
 
+Life is a poorly documented algorithm: GPS keeps recalculating, AI hallucinates, and the universe insists on calling it intelligence.
+Plot twist: we're not debugging the system. We're the unresolved issue. 🙃⚡
+
+
 <!-- ========= START TEASER ========= -->
 
-###### <p align="center"><em>The map says it's close. The sidewalk disagrees.</em></p>
+###### <p align="center"><em>Life is a poorly documented algorithm ...</em></p>
 
-###### <p align="center">The distance is measured in a straight line. Real life, not so much...</p>
+###### <p align="center">GPS keeps recalculating, AI hallucinates, and the universe insists on calling it intelligence ...</p>
 
-###### <p align="center">Good news! Your bus stop is only 500 meters away.</p>
+###### <p align="center">Plot twist: We're not debugging the system.</p>
 
-###### <p align="center"> <em>Uphill, no sidewalk, and plenty of obstacles. But technically, it's close.</em> 🙃 </p>
+###### <p align="center"> <em> We're the unresolved issue.</em> 🙃 </p>
 
 ### <p align="center">⚡</p>
 
+<!-- ========= END TEASER ========= -->
 
 <br>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
+<br><br><br>
 
-<br><br>
-<!-- ========= END TEASER ========= -->
 
 
 <!-- ♡ Sponsor ····· ॐ Mindful AI -->
@@ -178,6 +182,7 @@
 > #
 >
 > <br>
+> 
 > ###  Related Project in this Series:
 >
 > 🔗 **[Project 1 ·Cross-validation, nested CV, grid/random search and AutoML](https://github.com/Mindful-AI-Research/2-ai-ml-model-validation-and-hyperparameter-optimization)**
