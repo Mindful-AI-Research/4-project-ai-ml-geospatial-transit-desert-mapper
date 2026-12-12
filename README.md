@@ -25,9 +25,6 @@
 
 <br><br>
 
-Life is a poorly documented algorithm: GPS keeps recalculating, AI hallucinates, and the universe insists on calling it intelligence.
-Plot twist: we're not debugging the system. We're the unresolved issue. 🙃⚡
-
 
 <!-- ========= START TEASER ========= -->
 
@@ -50,8 +47,30 @@ Plot twist: we're not debugging the system. We're the unresolved issue. 🙃⚡
 <br><br><br>
 
 
+<!-- ======================================= Start Note ==================================== -->
 
-<!-- ♡ Sponsor ····· ॐ Mindful AI -->
+> [!NOTE]
+> 
+> **Part of one project, two repositories.** This repository, **Transit Desert Mapper**, holds the analysis, data pipeline (IBGE Census 2022 × SPTrans GTFS), rule-based index and spatial-CV benchmark. <br>
+>
+> Its outputs are presented to the public in **[FabiWay App](https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app)**, the project's read-only viewer and product layer.
+<!-- ===================== End Note ======================================= -->
+
+<br><br><br><br>
+
+<!-- ======================================= Start badges ======================================= -->
+<p align="center">
+  <a href="https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app"><img src="assets/badges/en/big-streamlit-app.svg" alt="Streamlit app: read-only prototype, runs locally"></a>
+  <a href="presentation/index.html"><img src="assets/badges/en/big-html-presentation.svg" alt="HTML presentation: 15 slides, Insight panel, EN/PT, offline"></a>
+  <a href="report/"><img src="assets/badges/en/big-pdf-report.svg" alt="PDF technical report: 3 pages, EN and PT"></a>
+  <a href="src/transit_deserts/map_export.py"><img src="assets/badges/en/big-interactive-map.svg" alt="Interactive map: MapLibre GL JS, one offline HTML file"></a>
+  <a href="docs/data-validation.md"><img src="assets/badges/en/big-data-validation.svg" alt="Data validation record"></a>
+</p>
+<!-- ======================================End badges ======================================= -->
+
+<br><br><br><br>
+
+<!-- =========Star SPONSOR BADGE ========= -->
 <p align="center">
   <a href="https://github.com/sponsors/Mindful-AI-Research">
     <img
@@ -59,18 +78,19 @@ Plot twist: we're not debugging the system. We're the unresolved issue. 🙃⚡
       alt="Sponsor ॐ ⋆ Mindful AI ⋆ Research & Consulting 𖤐 ⋆"
       height="36"
     >
-</p>
-
-<br><br>    
+</p>   
 <!-- ========= END SPONSOR BADGE ========= -->
+
+<br><br> 
 
 <!-- =========  START PUC HEADER GIF ========= -->
 <p align="center">
    <img src="https://github.com/user-attachments/assets/791a69e2-d09a-429f-9257-f6667fff5c04 ">
- </p>
+ </p>   
+<!-- =========  End PUC HEADER GIF =========  -->
 
 <br><br>
-<!-- =========  END PUC HEADER GIF ========= -->
+
 <!-- ======================================= Start nstitucional INFOR ===========================================  -->
 [**Institution:**]() Pontifical Catholic University of São Paulo (PUC-SP)  <br>
 [**School:**]() FACEI — Computer Science Department  <br>
@@ -79,29 +99,13 @@ Plot twist: we're not debugging the system. We're the unresolved issue. 🙃⚡
 [**Extensionist Projects:**]() Social projects with open-source software for community support <br>
 **Professor:** [✨ Giovani Giulio Tristão Thibes Vieira](https://www.linkedin.com/in/giovanigttvieira/) <br>
 **Author:** [Fabiana ⚡️ Campanari]() 
-
+<!-- ======================================= End Institutional INFO ===========================================  -->
 
 <br><br>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
 
-<br><br><br>
-<!-- ======================================= SZEnd Institutional INFO ===========================================  -->
-
-<p align="center">
-  <a href="https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app"><img src="assets/badges/en/big-streamlit-app.svg" alt="Streamlit app: read-only prototype, runs locally"></a>
-  <a href="presentation/index.html"><img src="assets/badges/en/big-html-presentation.svg" alt="HTML presentation: 15 slides, Insight panel, EN/PT, offline"></a>
-  <a href="report/"><img src="assets/badges/en/big-pdf-report.svg" alt="PDF technical report: 3 pages, EN and PT"></a>
-  <a href="src/transit_deserts/map_export.py"><img src="assets/badges/en/big-interactive-map.svg" alt="Interactive map: MapLibre GL JS, one offline HTML file"></a>
-  <a href="docs/data-validation.md"><img src="assets/badges/en/big-data-validation.svg" alt="Data validation record"></a>
-</p>
-
-
 <br><br>
-
-<p align="center"><img src="assets/brand/divider.svg" alt="" width="640"></p>
-
-<br><br><br>
 
 <!-- =========END TECH STACK / PIPELINE BADGES========= -->
 <p align="center">
