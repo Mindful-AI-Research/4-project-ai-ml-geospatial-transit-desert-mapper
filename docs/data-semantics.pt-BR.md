@@ -47,4 +47,4 @@ Uma **parada elegível** é uma parada com pelo menos o número aprovado de part
 
 ## Colunas de tempo
 
-Nenhuma. Minutos exigem velocidade de caminhada aprovada: "Conversão em minutos não realizada: velocidade de caminhada pendente de aprovação."
+Nenhuma. Minutos exigem velocidade de caminhada aprovada: "Conversão em minutos não realizada: velocidade de caminhada (decidida em 06/12/2026; ver walking-speed.pt-BR.md) pendente de aprovação."
