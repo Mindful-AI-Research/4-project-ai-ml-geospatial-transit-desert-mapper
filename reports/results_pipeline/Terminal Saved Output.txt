@@ -1,0 +1,128 @@
+Last login: Mon Nov 30 14:04:53 on ttys000
+/Users/fabicampanari/.zshrc:.:3: no such file or directory: /Users/fabicampanari/.local/bin/env
+fabicampanari@MacBook-Air-100 ~ % cd /Users/fabicampanari/Desktop/REPO-4_Transit-Desert-Mapper
+git status --short | head -20
+cat config/parameters.yaml
+cat config/scenarios_exploratory.yaml
+fatal: not a git repository (or any of the parent directories): .git
+# Methodological parameters of the São Paulo Transit Desert Mapper.
+#
+# A parameter is usable ONLY when: status: approved, value is not null and approved_on is filled
+# (YYYY-MM-DD). Otherwise every operation that depends on it stops with a clear message.
+# There are no default values. Candidate values below are written as comments only.
+# Approved decisions that need no parameter (municipality scope, v0001 > 0 eligibility,
+# two separate rankings, zeros preserved) are fixed in code and documented in docs/.
+schema_version: 1
+parameters:
+  served_threshold_m:
+    description: "Maximum radial distance (meters) for a representative point to count as served. Candidates, not decisions: 400, 500, 800, 1000."
+    value: null
+    status: pending
+    approved_on: null
+  distance_boundary:
+    description: "Whether a distance exactly equal to the threshold counts as served ('inclusive') or not ('exclusive')."
+    value: null
+    status: pending
+    approved_on: null
+  service_window:
+    description: "GTFS service date and time band: {service_date: YYYY-MM-DD, start: HH:MM:SS, end: HH:MM:SS}. End is exclusive; times may exceed 24:00:00."
+    value: null
+    status: pending
+    approved_on: null
+  frequency_role:
+    description: "Role of frequency in eligibility of a stop: {min_departures_per_stop: integer >= 1} departures inside the window."
+    value: null
+    status: pending
+    approved_on: null
+  walking_speed_kmh:
+    description: "Assumed average walking speed (km/h). Candidates, not decisions: 3.6, 4.8, 5.4. Without it, minutes are not computed."
+    value: null
+    status: pending
+    approved_on: null
+  uniform_distribution_hypothesis:
+    description: "Hypothesis that people are uniformly distributed over the area of each sector (needed to estimate people by area fraction). true or false."
+    value: null
+    status: pending
+    approved_on: null
+  ranking_distance_basis:
+    description: "Distance basis for the accessibility ranking. Only 'radial' (straight line) is implemented."
+    value: null
+    status: pending
+    approved_on: null
+  ranking_tie_breakers:
+    description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}. Proposed in docs, not approved."
+    value: null
+    status: pending
+    approved_on: null
+# EXPLORATORY scenarios. Nothing here is approved and nothing here feeds config/parameters.yaml.
+# Every output of these scenarios is labelled "exploratory_not_approved".
+# The stage stays blocked until 'common' is filled in by the author (no silent defaults).
+status: exploratory_not_approved
+common:
+  service_window: null        # e.g. {service_date: "YYYY-MM-DD", start: "HH:MM:SS", end: "HH:MM:SS"}
+  frequency_role: null        # e.g. {min_departures_per_stop: 1}
+scenarios:                    # candidate thresholds listed in the methodology, not decisions
+  - {id: candidate_400, served_threshold_m: 400, distance_boundary: inclusive}
+  - {id: candidate_500, served_threshold_m: 500, distance_boundary: inclusive}
+  - {id: candidate_800, served_threshold_m: 800, distance_boundary: inclusive}
+  - {id: candidate_1000, served_threshold_m: 1000, distance_boundary: inclusive}
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % grep -n "^def \|^class " src/transit_deserts/metrics.py src/transit_deserts/spatial.py src/transit_deserts/gtfs.py src/transit_deserts/rankings.py src/transit_deserts/sensitivity.py
+grep -rniE "osm|osmnx|pbf|pinheiros|walking" src config | head -30
+src/transit_deserts/metrics.py:27:class AccessParams:
+src/transit_deserts/metrics.py:37:def population_status(v0001: pd.Series) -> np.ndarray:
+src/transit_deserts/metrics.py:43:def compute_sector_metrics(sectors, stops, passes: pd.DataFrame, params: AccessParams) -> tuple[pd.DataFrame, dict[str, Any]]:
+src/transit_deserts/metrics.py:98:def population_summary(frame: pd.DataFrame) -> dict[str, Any]:
+src/transit_deserts/metrics.py:127:def territorial_summary(frame: pd.DataFrame) -> dict[str, Any]:
+src/transit_deserts/spatial.py:23:def require_metric_crs(gdf, expected_epsg: int = 31983) -> None:
+src/transit_deserts/spatial.py:34:def stops_to_metric(stops: pd.DataFrame, lat_col: str = "stop_lat", lon_col: str = "stop_lon"):
+src/transit_deserts/spatial.py:48:def representative_points(sectors) -> tuple[np.ndarray, np.ndarray]:
+src/transit_deserts/spatial.py:69:def nearest_distance(px, py, stop_x, stop_y) -> tuple[np.ndarray, np.ndarray]:
+src/transit_deserts/spatial.py:93:def sector_stop_pairs(px, py, stop_x, stop_y, radius_m: float, inclusive: bool) -> tuple[np.ndarray, np.ndarray]:
+src/transit_deserts/spatial.py:123:def is_served(distance_m, threshold_m: float, inclusive: bool) -> pd.Series:
+src/transit_deserts/spatial.py:132:def coverage_fraction(sectors, stop_x, stop_y, radius_m: float) -> tuple[np.ndarray, np.ndarray]:
+src/transit_deserts/spatial.py:168:def walking_minutes(distance_m, speed_kmh: float | None):
+src/transit_deserts/spatial.py:180:def estimate_people(population, fraction, hypothesis_approved: bool):
+src/transit_deserts/gtfs.py:28:def times_to_seconds(series: pd.Series) -> pd.Series:
+src/transit_deserts/gtfs.py:51:def parse_time(value: str) -> int:
+src/transit_deserts/gtfs.py:59:def active_service_ids(
+src/transit_deserts/gtfs.py:87:def expand_frequencies(frequencies: pd.DataFrame) -> pd.DataFrame:
+src/transit_deserts/gtfs.py:110:def build_passes(
+src/transit_deserts/gtfs.py:177:def passes_in_window(passes: pd.DataFrame, start_s: float, end_s: float) -> pd.DataFrame:
+src/transit_deserts/gtfs.py:185:def stop_departure_counts(window_passes: pd.DataFrame) -> pd.Series:
+src/transit_deserts/gtfs.py:191:def sector_departures(window_passes: pd.DataFrame, sector_stops: pd.DataFrame) -> pd.Series:
+src/transit_deserts/rankings.py:26:class RankingOutcome:
+src/transit_deserts/rankings.py:34:def eligible_for_rankings(frame: pd.DataFrame) -> pd.DataFrame:
+src/transit_deserts/rankings.py:39:def _validated_tie_breakers(frame: pd.DataFrame, tie_breakers: list[dict[str, Any]]) -> tuple[list[str], list[bool]]:
+src/transit_deserts/rankings.py:52:def _sorted_ranking(frame: pd.DataFrame, primary: str, primary_ascending: bool, tie_breakers) -> tuple[pd.DataFrame, dict[str, Any]]:
+src/transit_deserts/rankings.py:73:def rank_accessibility(frame: pd.DataFrame, tie_breakers: list[dict[str, Any]]) -> tuple[pd.DataFrame, dict[str, Any]]:
+src/transit_deserts/rankings.py:82:def rank_people_affected(frame: pd.DataFrame, tie_breakers: list[dict[str, Any]], hypothesis_approved: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
+src/transit_deserts/rankings.py:96:def build_rankings(frame: pd.DataFrame, params: dict[str, Any]) -> dict[str, RankingOutcome]:
+src/transit_deserts/rankings.py:116:def top_with_boundary_ties(ranked: pd.DataFrame, n: int = 10) -> pd.DataFrame:
+src/transit_deserts/sensitivity.py:17:def served_share_by_threshold(
+src/transit_deserts/sensitivity.py:50:def rank_overlap(top_a: list[str], top_b: list[str]) -> dict[str, Any]:
+src/transit_deserts/metrics.py:102:    a count of people who are within walking distance of a stop.
+src/transit_deserts/config.py:25:    "walking_speed_kmh",
+src/transit_deserts/config.py:105:    elif name == "walking_speed_kmh":
+src/transit_deserts/config.py:107:            raise ValueError("walking_speed_kmh must be a positive number (km/h)")
+src/transit_deserts/spatial.py:9:Radial distance is a straight line, not a walking route.
+src/transit_deserts/spatial.py:168:def walking_minutes(distance_m, speed_kmh: float | None):
+src/transit_deserts/spatial.py:171:    Blocked unless an approved walking speed is passed. The result is not a route time.
+src/transit_deserts/spatial.py:174:        raise ParameterNotApproved("walking_speed_kmh", MINUTES_BLOCK_MESSAGE)
+src/transit_deserts/pipeline.py:167:        "minutes": "not computed: walking speed is not part of this stage",
+src/transit_deserts/map_export.py:107:    notice: "Results calculated with open data and with the parameters approved by the group, listed explicitly. Changing these parameters can change the results. This does not measure service quality and does not replace field assessment. Distances are radial (straight line), not walking routes. No minutes are shown.",
+config/parameters.yaml:30:  walking_speed_kmh:
+config/parameters.yaml:31:    description: "Assumed average walking speed (km/h). Candidates, not decisions: 3.6, 4.8, 5.4. Without it, minutes are not computed."
+config/paths.yaml:6:  osm_pbf: data/raw/osm/sudeste-261108.osm.pbf               # release data-osm-sudeste-2026-11-08 (not used by default)
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % python -m pytest -q 2>&1 | tail -15
+zsh: command not found: python
+fabicampanari@MacBook-Air-100 REPO-4_Transit-Desert-Mapper % 
