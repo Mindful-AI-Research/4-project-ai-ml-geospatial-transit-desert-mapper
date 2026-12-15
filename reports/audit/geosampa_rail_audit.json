@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-15T10:16:06+00:00",
+  "crs": "EPSG:31983",
+  "inputs": [
+    "data/raw/geosampa/estacao_metro_v2.gpkg",
+    "data/raw/geosampa/estacao_trem_v2.gpkg",
+    "data/raw/geosampa/distrito_municipal_v2.gpkg"
+  ],
+  "stations_total": 203,
+  "stations_by_mode": {
+    "metro": 94,
+    "train": 109
+  },
+  "empty_geometries": 0,
+  "missing_values_by_column": {
+    "cd_identificador": 0,
+    "nm_estacao_metro_trem": 0,
+    "nm_linha_metro_trem": 0,
+    "tx_situacao_metro_trem": 0,
+    "nm_empresa_metro_trem": 0,
+    "sg_fonte_original": 0
+  },
+  "status_values": [
+    {
+      "mode": "metro",
+      "tx_situacao_metro_trem": "OPERANDO",
+      "n": 94
+    },
+    {
+      "mode": "train",
+      "tx_situacao_metro_trem": "OPERANDO",
+      "n": 109
+    }
+  ],
+  "lines": [
+    "AMARELA",
+    "AZUL",
+    "CORAL",
+    "DIAMANTE",
+    "ESMERALDA",
+    "JADE",
+    "LILAS",
+    "PRATA",
+    "RUBI",
+    "SAFIRA",
+    "TURQUESA",
+    "VERDE",
+    "VERMELHA"
+  ],
+  "companies": [
+    "CPTM",
+    "METRO",
+    "VIAMOBILIDADE",
+    "VIAQUATRO"
+  ],
+  "duplicates_same_name_and_line": 2,
+  "duplicates_same_coordinates": 23,
+  "stations_outside_municipality": 52,
+  "extraction_date": "Desconhecido nos materiais fornecidos.",
+  "service_window_applied": false,
+  "note": "Stations carry no timetable. They are NOT filtered by the service window used for buses."
+}
