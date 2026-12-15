@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="FabiWay App seal: start at your door, the sky is the limit">
+<title>FabiWay App seal: start at your door, the sky is the limit</title>
+<defs>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E1B4B"/><stop offset=".2" stop-color="#272A6B"/><stop offset=".45" stop-color="#3730A3"/><stop offset=".65" stop-color="#4F46E5"/><stop offset=".75" stop-color="#3B6FE0"/><stop offset=".82" stop-color="#3B82F6"/><stop offset=".88" stop-color="#38A3F8"/><stop offset=".93" stop-color="#38BDF8"/><stop offset=".97" stop-color="#67D4FB"/><stop offset="1" stop-color="#A5F3FC"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".9"><stop offset="0" stop-color="#0A1030"/><stop offset="1" stop-color="#050818"/></radialGradient>
+<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".5" stop-color="#CBD5E1"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".35" stop-color="#1E3A4C"/><stop offset="1" stop-color="#0B1E2A"/></linearGradient>
+<linearGradient id="beamg" gradientUnits="userSpaceOnUse" x1="222" y1="0" x2="580" y2="0"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".75"/><stop offset=".45" stop-color="#FFF3C4" stop-opacity=".28"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>
+<linearGradient id="beamv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".85"/><stop offset=".6" stop-color="#FFF3C4" stop-opacity=".25"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".5" stop-color="#FFB020"/><stop offset="1" stop-color="#FF2500" stop-opacity="0"/></linearGradient>
+<filter id="blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+<style>
+@keyframes lit{0%,8%{opacity:0}28%,72%{opacity:1}92%,100%{opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes sweep{0%{transform:translateX(-300px)}70%,100%{transform:translateX(700px)}}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes lunge{0%,100%{transform:translateX(0)}30%,72%{transform:translateX(5px)}}
+@keyframes tilt{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-6deg)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes flicker{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.35)}}
+.lit{animation:lit 6s ease-in-out infinite}
+.sway{transform-origin:222px 66px;animation:sway 3s ease-in-out infinite}
+.l1{animation:blink 1.2s ease-in-out infinite}
+.l2{animation:blink 1.2s ease-in-out .3s infinite}
+.l3{animation:blink 1.2s ease-in-out .6s infinite}
+.l4{animation:blink 1.2s ease-in-out .9s infinite}
+.sw{transform:translateX(-300px);animation:sweep 6s ease-in-out infinite}
+.hov{animation:hover 2.4s ease-in-out infinite}
+.lunge{animation:lunge 6s ease-in-out infinite}
+.tilt{transform-box:fill-box;transform-origin:center;animation:tilt 4s ease-in-out infinite}
+.tw1{animation:twinkle 2.6s ease-in-out infinite}
+.tw2{animation:twinkle 2.6s ease-in-out .9s infinite}
+.tw3{animation:twinkle 2.6s ease-in-out 1.7s infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.fl{transform-box:fill-box;transform-origin:top center;animation:flicker .35s ease-in-out infinite}
+</style>
+</defs>
+
+<defs>
+<path id="arcTop" d="M 200,200 m -160,0 a 160,160 0 1,1 320,0"/>
+<path id="arcBot" d="M 200,200 m -178,0 a 178,178 0 0,0 356,0"/>
+<clipPath id="inner"><circle cx="200" cy="200" r="141"/></clipPath>
+<radialGradient id="sky" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#151C52"/><stop offset="1" stop-color="#050818"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="196" fill="#050818"/>
+<circle cx="200" cy="200" r="190" fill="#0B1133" stroke="url(#line)" stroke-width="3"/>
+<circle cx="200" cy="200" r="146" fill="none" stroke="url(#line)" stroke-width="2.2"/>
+<circle cx="200" cy="200" r="141" fill="url(#sky)"/>
+<g clip-path="url(#inner)">
+<circle class="tw1" cx="120" cy="120" r="1.6" fill="#fff"/><circle class="tw2" cx="150" cy="100" r="1.2" fill="#fff"/><circle class="tw3" cx="262" cy="112" r="1.5" fill="#fff"/><circle class="tw1" cx="284" cy="150" r="1.2" fill="#fff"/><circle class="tw2" cx="112" cy="190" r="1.3" fill="#fff"/><circle class="tw3" cx="292" cy="205" r="1.4" fill="#fff"/><circle class="tw1" cx="130" cy="292" r="1.5" fill="#fff"/><circle class="tw2" cx="166" cy="312" r="1.1" fill="#fff"/><circle class="tw3" cx="246" cy="300" r="1.5" fill="#fff"/><circle class="tw1" cx="276" cy="262" r="1.2" fill="#fff"/><circle class="tw2" cx="208" cy="98" r="1.1" fill="#fff"/><circle class="tw3" cx="96" cy="248" r="1.2" fill="#fff"/>
+<g class="lit"><ellipse cx="200" cy="190" rx="110" ry="72" fill="url(#halo)"/></g>
+<g class="lit"><path d="M178 196 L222 196 L268 330 L132 330 Z" fill="url(#beamv)"/></g>
+<g transform="rotate(-16 200 214)"><ellipse cx="200" cy="214" rx="112" ry="30" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(145 160)"><g class="lunge"><g class="hov">
+  <path d="M41 22Q41 6 55 6Q69 6 69 22Z" fill="url(#glass)"/>
+  <path d="M45 18Q46 10 53 8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M0 30Q10 21 32 20H78Q100 21 110 30Q100 40 78 41H32Q10 40 0 30Z" fill="url(#hull)"/>
+  <path d="M6 30Q55 37 104 30" fill="none" stroke="#4F46E5" stroke-width="2.6"/>
+  <circle class="l1" cx="20" cy="34.5" r="2.3" fill="#FFF6C8"/>
+  <circle class="l2" cx="40" cy="37" r="2.3" fill="#FFF6C8"/>
+  <circle class="l3" cx="70" cy="37" r="2.3" fill="#FFF6C8"/>
+  <circle class="l4" cx="90" cy="34.5" r="2.3" fill="#FFF6C8"/>
+  <ellipse class="pulse" cx="55" cy="43" rx="13" ry="3" fill="#4F46E5" opacity=".8"/>
+  <circle cx="109" cy="30" r="3" fill="#FFF6C8"/>
+  <rect x="0" y="28" width="3" height="5" rx="1" fill="#FF2500"/>
+</g></g></g>
+<g transform="rotate(-16 200 214)"><path d="M88 214 A112 30 0 0 0 312 214" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/></g>
+<g class="tw2"><path d="M298 168 l3.6 9.4 9.4 3.6 -9.4 3.6 -3.6 9.4 -3.6 -9.4 -9.4 -3.6 9.4 -3.6z" fill="#fff"/></g>
+<g class="tw1"><path d="M108 258 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6z" fill="#fff"/></g>
+</g>
+<text transform="translate(74.10 98.05) rotate(-51.00)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">F</text>
+<text transform="translate(94.15 77.37) rotate(-40.80)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">A</text>
+<text transform="translate(117.54 60.56) rotate(-30.60)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">B</text>
+<text transform="translate(143.53 48.16) rotate(-20.40)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">I</text>
+<text transform="translate(171.31 40.56) rotate(-10.20)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">W</text>
+<text transform="translate(200.00 38.00) rotate(0.00)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">A</text>
+<text transform="translate(228.69 40.56) rotate(10.20)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">Y</text>
+<text transform="translate(282.46 60.56) rotate(30.60)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">A</text>
+<text transform="translate(305.85 77.37) rotate(40.80)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">P</text>
+<text transform="translate(325.90 98.05) rotate(51.00)" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" fill="#FFFFFF">P</text>
+<text transform="translate(34.03 267.05) rotate(68.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">S</text>
+<text transform="translate(38.30 276.78) rotate(64.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(43.14 286.23) rotate(61.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">A</text>
+<text transform="translate(48.53 295.38) rotate(57.80)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">R</text>
+<text transform="translate(54.45 304.20) rotate(54.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(67.82 320.70) rotate(47.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">A</text>
+<text transform="translate(75.21 328.33) rotate(44.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(91.28 342.20) rotate(37.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">Y</text>
+<text transform="translate(99.90 348.40) rotate(34.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">O</text>
+<text transform="translate(108.88 354.07) rotate(30.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">U</text>
+<text transform="translate(118.18 359.21) rotate(27.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">R</text>
+<text transform="translate(137.61 367.77) rotate(20.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">D</text>
+<text transform="translate(147.67 371.18) rotate(17.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">O</text>
+<text transform="translate(157.91 373.98) rotate(13.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">O</text>
+<text transform="translate(168.30 376.17) rotate(10.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">R</text>
+<text transform="translate(178.81 377.74) rotate(6.80)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">.</text>
+<text transform="translate(200.00 379.00) rotate(-0.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(210.62 378.68) rotate(-3.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">H</text>
+<text transform="translate(221.19 377.74) rotate(-6.80)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">E</text>
+<text transform="translate(242.09 373.98) rotate(-13.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">S</text>
+<text transform="translate(252.33 371.18) rotate(-17.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">K</text>
+<text transform="translate(262.39 367.77) rotate(-20.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">Y</text>
+<text transform="translate(281.82 359.21) rotate(-27.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">I</text>
+<text transform="translate(291.12 354.07) rotate(-30.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">S</text>
+<text transform="translate(308.72 342.20) rotate(-37.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(316.96 335.50) rotate(-40.80)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">H</text>
+<text transform="translate(324.79 328.33) rotate(-44.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">E</text>
+<text transform="translate(339.11 312.65) rotate(-51.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">L</text>
+<text transform="translate(345.55 304.20) rotate(-54.40)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">I</text>
+<text transform="translate(351.47 295.38) rotate(-57.80)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">M</text>
+<text transform="translate(356.86 286.23) rotate(-61.20)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">I</text>
+<text transform="translate(361.70 276.78) rotate(-64.60)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">T</text>
+<text transform="translate(365.97 267.05) rotate(-68.00)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="600" fill="#A5B4FC">.</text>
+<g class="tw3"><path d="M26 200 l4 4 -4 4 -4 -4z" fill="#4F46E5"/><path d="M374 200 l4 4 -4 4 -4 -4z" fill="#4F46E5"/></g>
+<circle r="3.4" fill="#A5B4FC"><animateMotion dur="12s" repeatCount="indefinite" path="M 200,10 a190,190 0 1,1 -0.01,0"/></circle>
+</svg>
