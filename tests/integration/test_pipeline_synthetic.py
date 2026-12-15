@@ -132,16 +132,32 @@ def test_outputs_are_not_overwritten_without_flag(repo):
     assert run("audit", "--root", str(repo), "--overwrite") == 0
 
 
-def test_metrics_is_blocked_with_the_repository_parameters(repo, capsys):
-    assert run("metrics", "--root", str(repo)) == 2  # repository parameters.yaml is all pending
+def write_pending_params(path: Path) -> Path:
+    names = ["served_threshold_m", "distance_boundary", "service_window", "frequency_role",
+             "walking_speed_kmh", "uniform_distribution_hypothesis",
+             "ranking_distance_basis", "ranking_tie_breakers"]
+    data = {"schema_version": 1, "parameters": {n: pending() for n in names}}
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return path
+
+
+def test_metrics_is_blocked_when_parameters_are_pending(repo, capsys):
+    params = write_pending_params(repo / "p.yaml")
+    assert run("metrics", "--root", str(repo), "--params", str(params)) == 2
     error = capsys.readouterr().err
     assert "BLOCKED" in error and "served_threshold_m" in error
     assert not (repo / "data" / "processed" / "sector_metrics.csv").exists()
 
 
-def test_exploratory_stage_is_blocked_until_common_settings_are_filled(repo, capsys):
-    assert run("exploratory", "--root", str(repo)) == 2
-    assert "BLOCKED" in capsys.readouterr().err
+def test_exploratory_stage_is_blocked_until_common_settings_are_filled(repo):
+    import pytest
+    from transit_deserts import pipeline
+
+    empty = repo / "scenarios_empty.yaml"
+    empty.write_text("common: {}\nscenarios: []\n", encoding="utf-8")
+    with pytest.raises(pipeline.StageBlocked) as info:
+        pipeline.stage_exploratory(repo, False, empty)
+    assert "service_window" in str(info.value)
 
 
 def test_rankings_and_map_need_metrics_first(repo):
