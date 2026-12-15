@@ -47,4 +47,4 @@ An **eligible stop** is a stop with at least the approved number of departures i
 
 ## Time columns
 
-None. Minutes need an approved walking speed: "Conversão em minutos não realizada: velocidade de caminhada pendente de aprovação."
+None. Minutes are scenarios only (speed decided 2026-12-06, see walking-speed.md); the code message reads: "Conversão em minutos não realizada: velocidade de caminhada pendente de aprovação."
