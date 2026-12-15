@@ -1,0 +1,31 @@
+Date: 2026-12-15 09:48
+Commit: n/a
+Python 3.12.13
+
+tests/unit/test_spatial.py ........................                      [ 90%]
+tests/unit/test_validation.py ............                               [100%]
+
+====================== 126 passed, 5 deselected in 1.04s =======================
+
+{
+  "parameters": {
+    "served_threshold_m": "approved",
+    "distance_boundary": "approved",
+    "service_window": "approved",
+    "frequency_role": "approved",
+    "walking_speed_kmh": "approved",
+    "uniform_distribution_hypothesis": "approved",
+    "ranking_distance_basis": "approved",
+    "ranking_tie_breakers": "pending"
+  },
+  "files_present": {
+    "raw.ibge_gpkg": true,
+    "raw.sptrans_gtfs": true,
+    "raw.artesp_gtfs": false,
+    "raw.osm_pbf": true,
+    "processed.sectors_gpkg": true,
+    "processed.metrics_gpkg": true,
+    "processed.metrics_csv": true,
+    "processed.map_html": true
+  }
+}
