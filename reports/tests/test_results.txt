@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/fabicampanari/Desktop/4-project-ai-ml-geospatial-transit-desert-mapper
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10, anyio-4.16.0
+collected 131 items / 5 deselected / 126 selected
+
+tests/integration/test_pipeline_synthetic.py ............                [  9%]
+tests/unit/test_app_bundle.py ...                                        [ 11%]
+tests/unit/test_audit.py ......                                          [ 16%]
+tests/unit/test_config.py .........                                      [ 23%]
+tests/unit/test_gtfs.py ............................                     [ 46%]
+tests/unit/test_metrics.py ...........                                   [ 54%]
+tests/unit/test_rankings.py .............                                [ 65%]
+tests/unit/test_sensitivity.py ........                                  [ 71%]
+tests/unit/test_spatial.py ........................                      [ 90%]
+tests/unit/test_validation.py ............                               [100%]
+
+====================== 126 passed, 5 deselected in 1.28s =======================
