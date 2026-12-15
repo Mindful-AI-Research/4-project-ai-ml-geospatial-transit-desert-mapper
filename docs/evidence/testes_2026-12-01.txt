@@ -1,0 +1,16 @@
+Tue  1 Dec 2026 02:01:55 -03
+
+tests/unit/test_spatial.py ........................                      [ 91%]
+tests/unit/test_validation.py ............                               [100%]
+
+====================== 138 passed, 5 deselected in 1.26s =======================
+
+tests/unit/test_i18n.py .......                                          [ 64%]
+tests/unit/test_pin_map.py ......                                        [100%]
+
+============================== 17 passed in 0.04s ==============================
+
+
+tests/real_data/test_real_sectors.py sssss                               [100%]
+
+====================== 5 skipped, 138 deselected in 0.03s ======================
