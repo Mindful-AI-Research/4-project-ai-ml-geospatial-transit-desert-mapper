@@ -1,0 +1,10 @@
+{
+  "sectors": 27301,
+  "v0001_sum": 11451999,
+  "v0001_registered_zero": 412,
+  "empty_geometries": 0,
+  "invalid_geometries": 3,
+  "invalid_reasons": {
+    "Ring Self-intersection": 3
+  }
+}
