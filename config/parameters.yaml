@@ -1,44 +1,42 @@
-# PROPOSTA para a autora revisar. Os valores abaixo vêm das decisões descritas nos materiais
-# do projeto (deck e README). A data de aprovação é SUA: preencha approved_on com a data real
-# de cada aprovação (YYYY-MM-DD). Sem data, o parâmetro continua não utilizável por regra.
-# Não use este arquivo sem conferir cada linha.
+# Parâmetros aprovados pela autora em 2026-12-01 (data registrada no deck do projeto).
+# Confira cada valor antes de usar. ranking_tie_breakers continua pending.
 schema_version: 1
 parameters:
   served_threshold_m:
     description: "Maximum radial distance (meters) for a representative point to count as served. Candidates, not decisions: 400, 500, 800, 1000."
     value: 400
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   distance_boundary:
     description: "Whether a distance exactly equal to the threshold counts as served ('inclusive') or not ('exclusive')."
     value: inclusive
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   service_window:
     description: "GTFS service date and time band: {service_date: YYYY-MM-DD, start: HH:MM:SS, end: HH:MM:SS}. End is exclusive; times may exceed 24:00:00."
     value: {service_date: "2026-11-24", start: "06:00:00", end: "09:00:00"}
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   frequency_role:
     description: "Role of frequency in eligibility of a stop: {min_departures_per_stop: integer >= 1} departures inside the window."
     value: {min_departures_per_stop: 1}
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   walking_speed_kmh:
     description: "Assumed average walking speed (km/h). Candidates, not decisions: 3.6, 4.8, 5.4. Without it, minutes are not computed."
     value: 4.8
     status: approved
-    approved_on: null   # <- preencha (ou deixe pending se não for decisão sua)
+    approved_on: "2026-12-01"
   uniform_distribution_hypothesis:
     description: "Hypothesis that people are uniformly distributed over the area of each sector (needed to estimate people by area fraction). true or false."
     value: true
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   ranking_distance_basis:
     description: "Distance basis for the accessibility ranking. Only 'radial' (straight line) is implemented."
     value: radial
     status: approved
-    approved_on: null   # <- preencha
+    approved_on: "2026-12-01"
   ranking_tie_breakers:
     description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}. Proposed in docs, not approved."
     value: null
