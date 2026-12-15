@@ -1,0 +1,18 @@
+# Local backups
+*.bak
+*.orig
+
+# Virtual environment and secrets
+.venv/
+venv/
+.env
+
+# Python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
