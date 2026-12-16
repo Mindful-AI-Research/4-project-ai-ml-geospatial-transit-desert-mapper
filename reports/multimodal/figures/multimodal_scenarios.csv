@@ -1,5 +1,0 @@
-scenario,label,sectors_positive_population,population_registered_total,population_in_served_sectors,population_in_unserved_sectors,share_population_in_served_sectors_pct,gain_vs_bus_only_pp
-A_bus_only,Bus only (approved result),27301,2730100.0,2670900.0,59200.0,97.83,0.0
-B_subway_only,Subway only,27301,2730100.0,796100.0,1934000.0,29.16,-68.67
-C_train_only,Train only,27301,2730100.0,811200.0,1918900.0,29.71,-68.12
-D_bus_subway_train,Bus + subway + train,27301,2730100.0,2689100.0,41000.0,98.5,0.67
