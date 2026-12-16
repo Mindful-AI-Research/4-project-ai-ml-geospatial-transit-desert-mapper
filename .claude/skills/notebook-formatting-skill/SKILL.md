@@ -1,84 +1,84 @@
 ---
-name: brand-assets
-description: Skill for choosing, locating and validating brand images (title SVGs and dividers) for any project. Reads assets/brand/BRAND.md, returns the exact raw.githubusercontent.com address and commit for each image, and checks that every address is correct. Use whenever a notebook, README, report or slide needs a title image or a divider, or when a new brand file is added.
+name: notebook-formatting-skill
+description: Skill for formatting Colab notebooks (nbk) of any project with bilingual Markdown cells (🇬🇧 EN and 🇧🇷 PT-BR), SVG headers, step explanations before each code cell, a conclusion, and a final ZIP export cell. Reads project images and names from assets/brand/BRAND.md. Use whenever the user asks for a notebook header, step explanations, a conclusion, or an output export.
 ---
 
-# 🇬🇧 Brand Assets Skill
+# 🇬🇧 Notebook Formatting Skill
 
-## When to use this skill
+# General rules
 
-Use it when the task is any of these, in any project:
-- A notebook header needs the title image of a language (🇬🇧 or 🇧🇷).
-- Any cell, README or report needs an opening or closing divider.
-- A new SVG is added to `assets/brand/` and must be registered.
-- An image address looks wrong, is a /blob/ link, or points to an old commit.
+- Deliver everything as Markdown cells ready to copy and paste, each inside a block fenced with 5 backticks.
+- Never change code, file names, folder names, field names or paths. If you find a problem, point it out and ask. Do not fix it on your own.
+- Read the open notebook page before answering. Never claim that something was pasted or executed without seeing it.
+- Use only values that appear in the real outputs. Write that values matched only if the current run was compared with the recorded values.
+- Never use dashes of the em or en kind (— or –) in cell text. Use a comma, period, colon or parentheses. Exception: terms that already exist in the notebook, such as "A–D", change only when the user asks.
+- Language flags, always: 🇧🇷 for Brazilian Portuguese (pt-BR) and 🇬🇧 for English (en). Use them in every language title and subtitle. Never swap them and never use another flag.
+- Every cell title uses a single `#`. Numbered sections of the header use `###`.
+- Never use three backticks inside a Markdown cell, because Colab splits the cell when pasted. For folder trees, indent by 4 spaces.
+- Never use `|` inside table text. Use `/`.
+- Always paste the Markdown source, never the rendered text.
+- Use `<br>` for spacing between blocks. "Expected" goes in a blockquote with ✅.
 
-Do not use it for: writing the text of cells, changing notebook structure, or editing code. For cell structure, use the notebook-formatting-skill.
+# Project data
 
-## Generic version or project version
+Before building any cell, read `assets/brand/BRAND.md` in the project repository. It gives the project name, the raw base address, the two header title SVGs and the two dividers, each with its commit. Never invent addresses or commits. If the file does not exist, ask the user for the data. If a title SVG is missing, use a clear placeholder (PASTE_HERE_THE_RAW_ADDRESS_OF_THE_<ITEM>) and say so.
 
-- Generic version (installed at `~/.claude/skills/brand-assets/`): use it in any project. It contains only rules and no addresses, so it never leaks one project's images into another.
-- Project data (`assets/brand/BRAND.md` inside each repository): holds the project name, raw base address, file names and commits. This is the only place where addresses live.
-- If a project has no `BRAND.md`, stop and ask the user for the data. Never reuse another project's addresses.
-- Keep one copy of each rule. Do not keep two skills with the same name.
+Always use raw.githubusercontent.com URLs, never /blob/. - Every header cell (🇬🇧 and 🇧🇷) starts with two images, always in this order and with nothing above them: first `title.svg` (width="1200%", alt="Title"), then `title-fabiway-indigo.svg` (width="1000", alt="Fabiway title"). Both use the commit listed in `BRAND.md`. Both language cells use the same two images.
 
-## Which brand element goes where
+# 1. Header (two separate cells: 🇬🇧 English first, 🇧🇷 Portuguese second)
 
-| Item / Where it goes | Image to use |
-| --- | --- |
-| Notebook header in 🇬🇧 English | Title SVG in English, opening divider, closing divider |
-| Notebook header in 🇧🇷 Portuguese | Title SVG in Portuguese (its own file), opening divider, closing divider |
-| Step cell | No title image. Opening divider and closing divider |
-| Conclusion cells | No title image. Opening divider and closing divider |
-| ZIP export step | Same as a step cell |
-| Any item not listed here | Ask the user which image to use. Do not guess |
+Order in each cell: the two title images (see Project data), `# 🇬🇧 NN · Title` (or `# 🇧🇷 NN · Title`), opening divider, `<br>`, warning (`⚠️ **Disclaimer.**` or `⚠️ **Aviso.**`), `<br>`, blockquote with **Status** (or **Situação**) holding the date of the last run, `<br><br>`, sections 1 to 9 separated by `<br>`, `<br>` and the closing divider.
 
-# Rules
+Sections: 1 Purpose / Objetivo, 2 Why it matters / Por que isso importa, 3 What it generates / O que gera, 4 Inputs / Entradas, 5 Outputs / Saídas (table: output, where it appears, saved to file?), 6 Folder structure / Estrutura de pastas (indented, no triple backticks), 7 How to run / Como executar, 8 Step map / Mapa dos passos (table: cell, reads, produces; include the ZIP row), 9 Glossary / Glossário.
 
-- Read `assets/brand/BRAND.md` before answering. It is the only source for file names, addresses and commits.
-- Never invent an address, a file name or a commit. If one is missing, use the placeholder PASTE_HERE_THE_RAW_ADDRESS_OF_THE_<ITEM>_IN_<LANGUAGE> and say so.
-- Always use raw.githubusercontent.com addresses, never /blob/ links. Convert a /blob/ link to raw and tell the user.
-- Always pin an image to its commit, as in <raw base>/<commit>/assets/brand/<file>. Never use a branch name such as main.
-- Each language has its own title SVG. Never use the same title in both language cells.
-- Never rename or move files in `assets/brand/`. Existing addresses depend on those paths.
-- Never use dashes of the em or en kind (— or –) in text you write.
-- Language labels: 🇧🇷 for Brazilian Portuguese (pt-BR) and 🇬🇧 for English (en).
+Update the Status date whenever the outputs are regenerated.
 
-# How to build an image line
+# 2. Steps (one cell per step, before the code cell, both languages in the same cell)
 
-Build the line from the BRAND.md row, with no changes to the address:
+    # 🇬🇧 Step N · <title EN> / 🇧🇷 Passo N · <title PT-BR>
 
-    <img src="<raw base>/<commit>/assets/brand/<file>" width="100%" alt="<short description>">
+    <opening divider>
 
-Use a short, meaningful alt text such as "divider" for dividers, and the title text for title images.
+    <br>
 
-# How to register a new image
+    ### 🇬🇧 English
+    **What this cell does.** ...
+    **Input:** ... **Output:** ...
+    > ✅ **Expected.** ...
+    (Interpretation / Validation checks / Next, when they exist)
 
-1. Add the SVG to `assets/brand/` without renaming it after it is committed.
-2. Copy the commit hash that added the file (full 40 characters).
-3. Add one row to the table in `BRAND.md` with: use, file name, commit.
-4. Say which items (see the table above) the new image applies to.
+    <br>
 
-# BRAND.md template
+    ---
 
-    # Brand assets
+    <br>
 
-    - Project: <project name>
-    - Raw base: https://raw.githubusercontent.com/<org>/<repo>/<commit>/assets/brand/<file>
+    ### 🇧🇷 Português
+    **O que esta célula faz.** ...
+    **Entrada:** ... **Saída:** ...
+    > ✅ **Esperado.** ...
 
-    | Use | File | Commit |
-    | --- | --- | --- |
-    | Title, 🇬🇧 English cell | <file> | <40-character commit> |
-    | Title, 🇧🇷 Portuguese cell | <file> | <40-character commit> |
-    | Opening divider | <file> | <40-character commit> |
-    | Closing divider | <file> | <40-character commit> |
+    <br>
 
-# Checks before delivering
+    <closing divider>
 
-1. Does every address start with https://raw.githubusercontent.com/ and contain a 40-character commit?
-2. Is there any /blob/ link or branch name in an address?
-3. Does each language cell use its own title file?
-4. Do all file names match the BRAND.md table exactly?
-5. Was any file renamed, moved or invented?
-6. Is any placeholder still left? If yes, tell the user which one.
-7. Is there any em or en dash in the new text?
+Number the steps in the order of the code cells. After pasting, delete the old explanation cell and any loose text that repeats the Interpretation / Validation checks below the outputs.
+
+# 3. Conclusion (two separate cells, at the end of the notebook)
+
+`# 🇬🇧 Conclusion and theory note` and `# 🇧🇷 Conclusão e nota teórica`, opening divider, paragraphs separated by `<br>`, closing divider.
+
+# 4. Final step: ZIP of the outputs
+
+Pack only what the notebook generated, with the same names and paths. Write the ZIP outside the repository (/content/notebook_NN_outputs.zip), print each file name and size, and download it with files.download. Do not include downloaded files or the clone. If there are audit files, include them with the same path.
+
+# 5. Checks before delivering
+
+1. Are the names and paths in the explanations identical to those in the code?
+2. Is there a duplicated explanation, or an old cell with both languages mixed?
+3. Does any code cell contain loose text?
+4. Does the Status date match the current run?
+5. Does the table in section 8 list every step, including the ZIP?
+6. Is there any em or en dash in the new text?
+7. Does every language label use 🇧🇷 (pt-BR) and 🇬🇧 (en), with no swap?
+8. Did every image address come from BRAND.md?
