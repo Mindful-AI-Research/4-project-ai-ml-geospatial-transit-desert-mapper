@@ -5,6 +5,35 @@ description: Skill for formatting Colab notebooks (nbk) of any project with bili
 
 # 🇬🇧 Notebook Formatting Skill
 
+## When to use this skill
+
+Use it when the task is any of these, in any project:
+- Create or revise a notebook header (🇬🇧 and 🇧🇷 cells).
+- Write the step explanation cell that goes before a code cell.
+- Write the conclusion cells.
+- Add the final ZIP export step.
+
+Do not use it for: editing code, fixing paths, changing the README, or writing documentation outside notebooks.
+
+## Which brand element goes where
+
+| Item / Where it goes | Image to use |
+| --- | --- |
+| Header cell in 🇬🇧 English | Title SVG in English, then opening divider, closing divider at the end |
+| Header cell in 🇧🇷 Portuguese | Title SVG in Portuguese (its own file), then opening divider, closing divider at the end |
+| Step cell (both languages in one cell) | No title image. Opening divider after the `#` title, closing divider at the end |
+| Conclusion cells (🇬🇧 and 🇧🇷) | No title image. Opening divider after the `#` title, closing divider at the end |
+| ZIP export step | Same as a step cell |
+
+The file names, addresses and commits for each image come from `assets/brand/BRAND.md`. Never type them from memory.
+
+## Generic version or project version
+
+- Generic version (installed at `~/.claude/skills/notebook-formatting-skill/`): use it in any project that has its own `assets/brand/BRAND.md`. It holds only the rules, so it works everywhere.
+- Project version (this repository, `.claude/skills/notebook-formatting-skill/`): use it only while working inside this repository.
+- If a project has no `BRAND.md`, stop and ask for the images before building any cell.
+- Keep one copy of each rule. Do not keep two skills with the same name, so the same task never has two sets of rules.
+
 # General rules
 
 - Deliver everything as Markdown cells ready to copy and paste, each inside a block fenced with 5 backticks.
@@ -81,4 +110,4 @@ Pack only what the notebook generated, with the same names and paths. Write the 
 5. Does the table in section 8 list every step, including the ZIP?
 6. Is there any em or en dash in the new text?
 7. Does every language label use 🇧🇷 (pt-BR) and 🇬🇧 (en), with no swap?
-8. Did every image address come from BRAND.md?
+8. Did every image address come
