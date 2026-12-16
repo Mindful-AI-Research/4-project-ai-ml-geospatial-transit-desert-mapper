@@ -39,7 +39,7 @@ Do not use it for: writing the text of cells, changing notebook structure, or ed
 - Never invent an address, a file name or a commit. If one is missing, use the placeholder PASTE_HERE_THE_RAW_ADDRESS_OF_THE_<ITEM>_IN_<LANGUAGE> and say so.
 - Always use raw.githubusercontent.com addresses, never /blob/ links. Convert a /blob/ link to raw and tell the user.
 - Always pin an image to its commit, as in <raw base>/<commit>/assets/brand/<file>. Never use a branch name such as main.
-- Every header cell (🇬🇧 and 🇧🇷) starts with two images, always in this order and with nothing above them: first `title.svg` (width="1200%", alt="Title"), then `title-fabiway-indigo.svg` (width="600", alt="Fabiway title"). Both use the commit listed in `BRAND.md`. Both language cells use the same two images.
+- Every header cell (🇬🇧 and 🇧🇷) starts with two images, always in this order and with nothing above them: first `title.svg` (width="1200%", alt="Title"), then `title-fabiway-indigo.svg` (width="1000", alt="Fabiway title"). Both use the commit listed in `BRAND.md`. Both language cells use the same two images.
 - Never rename or move files in `assets/brand/`. Existing addresses depend on those paths.
 - Never use dashes of the em or en kind (— or –) in text you write.
 - Language labels: 🇧🇷 for Brazilian Portuguese (pt-BR) and 🇬🇧 for English (en).
