@@ -1,0 +1,17 @@
+# PROPOSTA, não aprovada. Só vale se a autora decidir. Valores copiados do
+# rankings_status.json gerado em 2026-12-01 (os critérios usados nos rankings salvos).
+# Para aprovar: substitua o bloco ranking_tie_breakers em config/parameters.yaml por este
+# e escreva a data da SUA decisão em approved_on.
+  ranking_tie_breakers:
+    description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}."
+    value:
+      accessibility:
+        - {column: dist_nearest_eligible_stop_m, ascending: false}
+        - {column: v0001, ascending: false}
+        - {column: CD_SETOR, ascending: true}
+      people_affected:
+        - {column: estimated_people_unserved, ascending: false}
+        - {column: dist_nearest_eligible_stop_m, ascending: false}
+        - {column: CD_SETOR, ascending: true}
+    status: approved
+    approved_on: "AAAA-MM-DD"   # preencher com a data da decisão
