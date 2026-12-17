@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-17T20:42:43+00:00",
+  "rail_inclusion_status": "pending_author_approval",
+  "rail_inclusion_approved_on": "",
+  "parameters_used": {
+    "served_threshold_m": 400.0,
+    "distance_boundary": "inclusive",
+    "distance_basis": "radial (straight line)",
+    "crs": "EPSG:31983"
+  },
+  "scenarios": [
+    {
+      "scenario": "A_gtfs_all",
+      "label": "GTFS, all route types (approved result A)",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 11307881.0,
+      "population_in_unserved_sectors": 144118.0,
+      "share_population_in_served_sectors_pct": 98.74,
+      "gain_vs_A_pp": 0.0,
+      "gain_vs_bus_only_pp": 0.01
+    },
+    {
+      "scenario": "A2_bus_only",
+      "label": "Bus only, route_type 3 (exploratory)",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 11306880.0,
+      "population_in_unserved_sectors": 145119.0,
+      "share_population_in_served_sectors_pct": 98.73,
+      "gain_vs_A_pp": -0.01,
+      "gain_vs_bus_only_pp": 0.0
+    },
+    {
+      "scenario": "B_subway_only",
+      "label": "Subway only (GeoSampa)",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 492708.0,
+      "population_in_unserved_sectors": 10959291.0,
+      "share_population_in_served_sectors_pct": 4.3,
+      "gain_vs_A_pp": -94.44,
+      "gain_vs_bus_only_pp": -94.43
+    },
+    {
+      "scenario": "C_train_only",
+      "label": "Train only (GeoSampa)",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 171097.0,
+      "population_in_unserved_sectors": 11280902.0,
+      "share_population_in_served_sectors_pct": 1.49,
+      "gain_vs_A_pp": -97.25,
+      "gain_vs_bus_only_pp": -97.24
+    },
+    {
+      "scenario": "D_gtfs_plus_rail",
+      "label": "GTFS + GeoSampa stations",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 11307881.0,
+      "population_in_unserved_sectors": 144118.0,
+      "share_population_in_served_sectors_pct": 98.74,
+      "gain_vs_A_pp": 0.0,
+      "gain_vs_bus_only_pp": 0.01
+    },
+    {
+      "scenario": "E_bus_only_plus_rail",
+      "label": "Bus only + GeoSampa stations",
+      "sectors_positive_population": 26889,
+      "population_registered_total": 11451999.0,
+      "population_in_served_sectors": 11307672.0,
+      "population_in_unserved_sectors": 144327.0,
+      "share_population_in_served_sectors_pct": 98.74,
+      "gain_vs_A_pp": 0.0,
+      "gain_vs_bus_only_pp": 0.01
+    }
+  ],
+  "sectors_served_by_rail_beyond_bus": 3,
+  "sectors_served_by_rail_beyond_gtfs": 0,
+  "gtfs_route_types_note": "Result A uses every route type in the SPTrans GTFS (metro 1, rail 2, bus 3). A2 keeps route_type 3 only.",
+  "rail_stations_used": {
+    "train": 109,
+    "metro": 94
+  },
+  "limits": [
+    "Rail stations from GeoSampa are not filtered by the service window used for buses (no timetable).",
+    "Result A is not bus only: the SPTrans GTFS also carries metro and CPTM train stops. Scenario A2 keeps bus routes only.",
+    "Station points, not entrances.",
+    "The same threshold is used for every mode; its suitability for rail is not decided in the provided materials.",
+    "Straight line, not a walking route. No minutes: this notebook does not convert distance into time.",
+    "Population is the registered population of sectors with v0001 > 0, counted by the representative point only.",
+    "Human review pending. Automated analytical result, not an operational, legal or safety validation."
+  ]
+}
