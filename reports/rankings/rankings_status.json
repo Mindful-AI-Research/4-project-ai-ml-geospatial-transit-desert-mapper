@@ -52,29 +52,29 @@
   },
   "provenance": {
     "stage": "rankings",
-    "generated_at_utc": "2026-12-01T10:09:03+00:00",
+    "generated_at_utc": "2026-12-17T19:28:47+00:00",
     "code_version": "0.1.0",
-    "git_commit": null,
-    "python": "3.12.13",
-    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git_commit": "15bf21432c025ef223f2114c08716939ecb41811",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "packages": {
-      "pandas": "3.1.1",
-      "numpy": "2.5.5",
-      "geopandas": "1.2.0",
+      "pandas": "2.2.3",
+      "numpy": "2.4.6",
+      "geopandas": "1.2.1",
       "shapely": "2.2.0",
       "pyogrio": "0.13.0",
-      "scipy": "1.18.1",
-      "pyyaml": "6.0.4"
+      "scipy": "1.16.3",
+      "pyyaml": "6.0.5"
     },
     "inputs": {
-      "/Users/fabicampanari/Desktop/REPO-4_Transit-Desert-Mapper/data/processed/sector_metrics.csv": "975f6623697783fa4142c07b74c5b825927dd61771a28172672811ea6aa303c1"
+      "/content/repo/data/processed/sector_metrics.csv": "8caa98184b40d5d7b416d663264a5db8e4507896e4df7ae6381e10e9ff53bc12"
     },
     "parameter_status": {
       "served_threshold_m": "approved",
       "distance_boundary": "approved",
       "service_window": "approved",
       "frequency_role": "approved",
-      "walking_speed_kmh": "pending",
+      "walking_speed_kmh": "approved",
       "uniform_distribution_hypothesis": "approved",
       "ranking_distance_basis": "approved",
       "ranking_tie_breakers": "approved"
