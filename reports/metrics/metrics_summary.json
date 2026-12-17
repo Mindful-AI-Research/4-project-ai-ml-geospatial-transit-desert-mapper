@@ -15,9 +15,9 @@
     "basis": "union of influence areas (result B); area-weighted, no population weighting; does not represent population inequality",
     "sectors_used": 27298,
     "sectors_excluded_geometry": 3,
-    "area_total_m2": 1519983322.7386267,
-    "area_covered_m2": 995556505.2542237,
-    "coverage_fraction_area_weighted": 0.6549785713835872
+    "area_total_m2": 1519983322.7386265,
+    "area_covered_m2": 995556505.2542208,
+    "coverage_fraction_area_weighted": 0.6549785713835854
   },
   "computation": {
     "eligible_stops": 22119,
@@ -40,30 +40,30 @@
   "active_services": 3,
   "provenance": {
     "stage": "metrics",
-    "generated_at_utc": "2026-12-01T10:07:08+00:00",
+    "generated_at_utc": "2026-12-17T19:00:23+00:00",
     "code_version": "0.1.0",
-    "git_commit": null,
-    "python": "3.12.13",
-    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git_commit": "d4edb7b58c1dc7292190a925d3d22f973b8bfab9",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "packages": {
-      "pandas": "3.1.1",
-      "numpy": "2.5.5",
-      "geopandas": "1.2.0",
+      "pandas": "2.2.3",
+      "numpy": "2.4.6",
+      "geopandas": "1.2.1",
       "shapely": "2.2.0",
       "pyogrio": "0.13.0",
-      "scipy": "1.18.1",
-      "pyyaml": "6.0.4"
+      "scipy": "1.16.3",
+      "pyyaml": "6.0.5"
     },
     "inputs": {
-      "/Users/fabicampanari/Desktop/REPO-4_Transit-Desert-Mapper/data/processed/ibge_sectors_sao_paulo_epsg31983.gpkg": "4350467b57f00f0e53f28b5c17dcb4a48597f8c8a5e3a5b32c8374930946a442",
-      "/Users/fabicampanari/Desktop/REPO-4_Transit-Desert-Mapper/data/raw/SPTrans/sptrans_gtfs.zip": "4c34deb6e8df4d76b36d11e20acfe3d02139d212b82dd1300d36624cec54aec2"
+      "/content/repo/data/processed/ibge_sectors_sao_paulo_epsg31983.gpkg": "0475cbe982028511d72d42eae89414ded7d5266cc0ce08f5b6b03a7ef246d1e8",
+      "/content/repo/data/raw/SPTrans/sptrans_gtfs.zip": "4c34deb6e8df4d76b36d11e20acfe3d02139d212b82dd1300d36624cec54aec2"
     },
     "parameter_status": {
       "served_threshold_m": "approved",
       "distance_boundary": "approved",
       "service_window": "approved",
       "frequency_role": "approved",
-      "walking_speed_kmh": "pending",
+      "walking_speed_kmh": "approved",
       "uniform_distribution_hypothesis": "approved",
       "ranking_distance_basis": "approved",
       "ranking_tie_breakers": "approved"
