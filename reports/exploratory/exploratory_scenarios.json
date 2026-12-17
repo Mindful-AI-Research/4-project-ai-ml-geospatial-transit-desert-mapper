@@ -1,11 +1,156 @@
 {
   "status": "exploratory_not_approved",
-  "details": [],
+  "details": [
+    {
+      "scenario": {
+        "id": "candidate_400",
+        "served_threshold_m": 400,
+        "distance_boundary": "inclusive"
+      },
+      "population_summary": {
+        "basis": "binary service of the representative point (result A); not people-level coverage",
+        "sectors": 27301,
+        "sectors_missing_population": 0,
+        "sectors_registered_zero": 412,
+        "sectors_positive_population": 26889,
+        "population_registered_total": 11451999.0,
+        "population_in_served_sectors": 11307881.0,
+        "population_in_unserved_sectors": 144118.0,
+        "population_with_undetermined_service": 0.0,
+        "share_population_in_served_sectors": 0.987415472180883
+      },
+      "territorial_summary": {
+        "basis": "union of influence areas (result B); area-weighted, no population weighting; does not represent population inequality",
+        "sectors_used": 27298,
+        "sectors_excluded_geometry": 3,
+        "area_total_m2": 1519983322.7386265,
+        "area_covered_m2": 995556505.2542208,
+        "coverage_fraction_area_weighted": 0.6549785713835854
+      },
+      "computation": {
+        "eligible_stops": 22119,
+        "stops_total": 22273,
+        "stops_with_service_in_window": 22119,
+        "window_passes": 1314409,
+        "sectors": 27301,
+        "sectors_representative_point_failed": 0,
+        "sectors_geometry_not_usable_for_coverage": 3
+      }
+    },
+    {
+      "scenario": {
+        "id": "candidate_500",
+        "served_threshold_m": 500,
+        "distance_boundary": "inclusive"
+      },
+      "population_summary": {
+        "basis": "binary service of the representative point (result A); not people-level coverage",
+        "sectors": 27301,
+        "sectors_missing_population": 0,
+        "sectors_registered_zero": 412,
+        "sectors_positive_population": 26889,
+        "population_registered_total": 11451999.0,
+        "population_in_served_sectors": 11380043.0,
+        "population_in_unserved_sectors": 71956.0,
+        "population_with_undetermined_service": 0.0,
+        "share_population_in_served_sectors": 0.9937167301533995
+      },
+      "territorial_summary": {
+        "basis": "union of influence areas (result B); area-weighted, no population weighting; does not represent population inequality",
+        "sectors_used": 27298,
+        "sectors_excluded_geometry": 3,
+        "area_total_m2": 1519983322.7386265,
+        "area_covered_m2": 1045900913.6646142,
+        "coverage_fraction_area_weighted": 0.6881002561134452
+      },
+      "computation": {
+        "eligible_stops": 22119,
+        "stops_total": 22273,
+        "stops_with_service_in_window": 22119,
+        "window_passes": 1314409,
+        "sectors": 27301,
+        "sectors_representative_point_failed": 0,
+        "sectors_geometry_not_usable_for_coverage": 3
+      }
+    },
+    {
+      "scenario": {
+        "id": "candidate_800",
+        "served_threshold_m": 800,
+        "distance_boundary": "inclusive"
+      },
+      "population_summary": {
+        "basis": "binary service of the representative point (result A); not people-level coverage",
+        "sectors": 27301,
+        "sectors_missing_population": 0,
+        "sectors_registered_zero": 412,
+        "sectors_positive_population": 26889,
+        "population_registered_total": 11451999.0,
+        "population_in_served_sectors": 11433411.0,
+        "population_in_unserved_sectors": 18588.0,
+        "population_with_undetermined_service": 0.0,
+        "share_population_in_served_sectors": 0.9983768772595946
+      },
+      "territorial_summary": {
+        "basis": "union of influence areas (result B); area-weighted, no population weighting; does not represent population inequality",
+        "sectors_used": 27298,
+        "sectors_excluded_geometry": 3,
+        "area_total_m2": 1519983322.7386265,
+        "area_covered_m2": 1147518589.021856,
+        "coverage_fraction_area_weighted": 0.754954723420463
+      },
+      "computation": {
+        "eligible_stops": 22119,
+        "stops_total": 22273,
+        "stops_with_service_in_window": 22119,
+        "window_passes": 1314409,
+        "sectors": 27301,
+        "sectors_representative_point_failed": 0,
+        "sectors_geometry_not_usable_for_coverage": 3
+      }
+    },
+    {
+      "scenario": {
+        "id": "candidate_1000",
+        "served_threshold_m": 1000,
+        "distance_boundary": "inclusive"
+      },
+      "population_summary": {
+        "basis": "binary service of the representative point (result A); not people-level coverage",
+        "sectors": 27301,
+        "sectors_missing_population": 0,
+        "sectors_registered_zero": 412,
+        "sectors_positive_population": 26889,
+        "population_registered_total": 11451999.0,
+        "population_in_served_sectors": 11441484.0,
+        "population_in_unserved_sectors": 10515.0,
+        "population_with_undetermined_service": 0.0,
+        "share_population_in_served_sectors": 0.9990818196892962
+      },
+      "territorial_summary": {
+        "basis": "union of influence areas (result B); area-weighted, no population weighting; does not represent population inequality",
+        "sectors_used": 27298,
+        "sectors_excluded_geometry": 3,
+        "area_total_m2": 1519983322.7386265,
+        "area_covered_m2": 1194662910.706966,
+        "coverage_fraction_area_weighted": 0.785971064836741
+      },
+      "computation": {
+        "eligible_stops": 22119,
+        "stops_total": 22273,
+        "stops_with_service_in_window": 22119,
+        "window_passes": 1314409,
+        "sectors": 27301,
+        "sectors_representative_point_failed": 0,
+        "sectors_geometry_not_usable_for_coverage": 3
+      }
+    }
+  ],
   "provenance": {
     "stage": "exploratory",
-    "generated_at_utc": "2026-12-17T19:29:10+00:00",
+    "generated_at_utc": "2026-12-17T23:05:28+00:00",
     "code_version": "0.1.0",
-    "git_commit": "15bf21432c025ef223f2114c08716939ecb41811",
+    "git_commit": "14d28d0b510d2a257753c03dd28e133897d95ef5",
     "python": "3.13.18",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "packages": {
