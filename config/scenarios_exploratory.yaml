@@ -1,0 +1,9 @@
+status: exploratory_not_approved
+common:
+  service_window: {service_date: "2026-11-24", start: "06:00:00", end: "09:00:00"}
+  frequency_role: {min_departures_per_stop: 1}
+scenarios:
+  - {id: candidate_400, served_threshold_m: 400, distance_boundary: inclusive}
+  - {id: candidate_500, served_threshold_m: 500, distance_boundary: inclusive}
+  - {id: candidate_800, served_threshold_m: 800, distance_boundary: inclusive}
+  - {id: candidate_1000, served_threshold_m: 1000, distance_boundary: inclusive}
