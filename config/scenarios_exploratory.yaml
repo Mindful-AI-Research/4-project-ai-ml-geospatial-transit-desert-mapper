@@ -1,5 +1,0 @@
-status: exploratory_not_approved
-common:
-  service_window: {service_date: "2026-11-24", start: "06:00:00", end: "09:00:00"}
-  frequency_role: {min_departures_per_stop: 1}
-scenarios: []
