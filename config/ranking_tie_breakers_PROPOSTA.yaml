@@ -1,7 +1,7 @@
-# PROPOSTA, não aprovada. Só vale se a autora decidir. Valores copiados do
-# rankings_status.json gerado em 2026-12-01 (os critérios usados nos rankings salvos).
-# Para aprovar: substitua o bloco ranking_tie_breakers em config/parameters.yaml por este
-# e escreva a data da SUA decisão em approved_on.
+# PROPOSAL, not approved. Only valid if the author decides so. Values copied from
+# rankings_status.json generated on 2026-12-01 (the criteria used in the saved rankings).
+# To approve: replace the ranking_tie_breakers block in config/parameters.yaml with this one
+# and write the date of YOUR decision in approved_on.
   ranking_tie_breakers:
     description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}."
     value:
