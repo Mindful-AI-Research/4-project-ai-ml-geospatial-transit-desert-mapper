@@ -1,0 +1,7 @@
+scenario,label,sectors_positive_population,population_registered_total,population_in_served_sectors,population_in_unserved_sectors,share_population_in_served_sectors_pct,gain_vs_A_pp,gain_vs_bus_only_pp
+A_gtfs_all,"GTFS, all route types (approved result A)",26889,11451999.0,11307881.0,144118.0,98.74,0.0,0.01
+A2_bus_only,"Bus only, route_type 3 (exploratory)",26889,11451999.0,11306880.0,145119.0,98.73,-0.01,0.0
+B_subway_only,Subway only (GeoSampa),26889,11451999.0,492708.0,10959291.0,4.3,-94.44,-94.43
+C_train_only,Train only (GeoSampa),26889,11451999.0,171097.0,11280902.0,1.49,-97.25,-97.24
+D_gtfs_plus_rail,GTFS + GeoSampa stations,26889,11451999.0,11307881.0,144118.0,98.74,0.0,0.01
+E_bus_only_plus_rail,Bus only + GeoSampa stations,26889,11451999.0,11307672.0,144327.0,98.74,0.0,0.01
