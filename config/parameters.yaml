@@ -1,5 +1,5 @@
-# Parâmetros aprovados pela autora em 2026-12-01 (data registrada no deck do projeto).
-# Confira cada valor antes de usar. ranking_tie_breakers continua pending.
+# Parameters approved by the author on 2026-12-01 (date recorded in the project deck).
+# Check each value before use. ranking_tie_breakers approved on 2026-12-17.
 schema_version: 1
 parameters:
   served_threshold_m:
@@ -38,7 +38,15 @@ parameters:
     status: approved
     approved_on: "2026-12-01"
   ranking_tie_breakers:
-    description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}. Proposed in docs, not approved."
-    value: null
-    status: pending
-    approved_on: null
+    description: "Tie-breakers for each ranking: {accessibility: [{column, ascending}], people_affected: [{column, ascending}]}."
+    value:
+      accessibility:
+        - {column: dist_nearest_eligible_stop_m, ascending: false}
+        - {column: v0001, ascending: false}
+        - {column: CD_SETOR, ascending: true}
+      people_affected:
+        - {column: estimated_people_unserved, ascending: false}
+        - {column: dist_nearest_eligible_stop_m, ascending: false}
+        - {column: CD_SETOR, ascending: true}
+    status: approved
+    approved_on: "2026-12-17"
