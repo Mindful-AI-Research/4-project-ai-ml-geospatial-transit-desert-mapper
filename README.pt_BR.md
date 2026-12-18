@@ -24,7 +24,9 @@
 
 
 
-<img width="1040" height="150" alt="Image" src="https://github.com/user-attachments/assets/88ffa36d-0bb0-4d83-9463-89254ec3293c" />
+<img width="1040" height="150" alt="title-transit-mapper-deck" src="https://github.com/user-attachments/assets/5e1d5cd0-c09d-43e3-aab1-dd702cae9e06" />
+
+<br><br>
 
 
 #### <p align="center">CRISP-DM product on bus-access inequality in São Paulo: IBGE Census 2022 × SPTrans GTFS, sector by sector. Technical project: São Paulo Transit Desert Mapper. App prototype: FabiWay.</p>
