@@ -24,7 +24,9 @@
 
 <br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
+<p align="center"> <img width="880" height="6" alt="divider-mapper-deck-animated" src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" />
+
 
 <br><br><br>
 
@@ -44,7 +46,7 @@
 
 <br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" alt="" width="100%" /></p>
 
 <br><br><br>
 
@@ -58,7 +60,8 @@
 
 <br><br><br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+
+<p align="center"> <img width="880" height="6" alt="divider-mapper-deck-animated" src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" />
 
 <br><br><br>
 
@@ -107,9 +110,9 @@
 
 <br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" alt="" width="100%" /></p>
 
-<br><br>
+<br><br><br><br>
 
 <!-- =========END TECH STACK / PIPELINE BADGES========= -->
 <p align="center">
@@ -150,9 +153,9 @@
 <!-- =========END TECH STACK / PIPELINE BADGES========= -->
 
 
-<br><br>
+<br><br><br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" alt="" width="150%" /></p>
 
 <br><br>
 <!-- ========= END NOTE ========= -->
@@ -165,11 +168,9 @@
 > All sensitive content remains protected in private repositories when required.
 >
 
-
 <br><br><br>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
-
+<p align="center"> <img width="880" height="6" alt="divider-mapper-deck-animated" src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" />
 
 <br><br>
 <!-- ========= END NOTE ========= -->
@@ -204,47 +205,14 @@
 >
 > Read-only viewer of the São Paulo Transit Desert Mapper outputs: bus-access inequality by census sector (IBGE Census 2022 × SPTrans GTFS).
 
-
 <br><br>
 
-
-<p align="center"><img src="https://raw.githubusercontent.com/Mindful-AI-Research/3-project-ai-ml-yolo-helipad_detector/main/assets/divider.svg" alt="" width="100%" /></p>
-
+<p align="center"><img src="https://github.com/user-attachments/assets/2bec0b62-cc7b-4f50-9dd0-44a86c25d81e" alt="" width="100%" /></p>
 
 <br><br>
 <!-- ========= END MAIN REPO / Projects REFERENCES ========= -->
 
-<!--
-<!-- ========= START Project at a Glance ========= 
-<a id="project-at-a-glance"></a>
-
-## [Project at a Glance]()
-
-<br>
-
-
-> [!TIP]
-> **What it does.** A YOLO pipeline that detects rooftop helipads in São Paulo satellite imagery, covering data collection, annotation, training, field validation and an interactive dashboard.
-
 <br><br>
-
-> [!WARNING]
-> **What it does not prove.** The curated dataset has 226 images (178 training, 34 validation, 14 test). Experiments exp1 and exp2 are not a controlled comparison, and 125 of the 225 images annotated with coordinates are copies of field *tiles* (2.3% of the 5,540 distinct *tiles*). The field detection rate is neither precision nor recall.
-
-<br><br>
-
-> [!CAUTION]
-> **How to use the output.** Automated image-based visual detection, subject to errors and not equivalent to operational, legal, safety or aeronautical validation. Any real-world use requires independent human review.
-
-<br><br>
-
-<p align="center"><sub>🟢 <b>Green</b> — what it does and what was found &nbsp;·&nbsp; 🟡 <b>Yellow</b> — limits and care when interpreting &nbsp;·&nbsp; 🔴 <b>Red</b> — what must not be misread</sub></p>
-
-<br><br>
-<!-- ========= END Project at a Glance ========= -->
-
-
-
 
 ## Table of contents
 
