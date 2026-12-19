@@ -102,6 +102,12 @@ def validate_value(name: str, value: Any) -> Any:
         minimum = value["min_departures_per_stop"]
         if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
             raise ValueError("min_departures_per_stop must be an integer >= 1")
+    elif name == "parallel_served_thresholds_m":
+        ok = isinstance(value, list) and value and all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 for v in value
+        )
+        if not ok or len(set(value)) != len(value):
+            raise ValueError("parallel_served_thresholds_m must be a list of distinct positive numbers (meters)")
     elif name == "walking_speed_kmh":
         if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
             raise ValueError("walking_speed_kmh must be a positive number (km/h)")
