@@ -34,7 +34,7 @@ from .io import read_gtfs, read_prepared_sectors
 from .metrics import AccessParams, compute_sector_metrics, population_summary, territorial_summary
 from .provenance import run_metadata
 from .rankings import build_rankings
-from .sensitivity import STATUS_LABEL
+from .sensitivity import scenario_status
 from .spatial import stops_to_metric
 
 
@@ -222,6 +222,7 @@ def stage_exploratory(root: Path = ROOT, overwrite: bool = False, scenarios_path
     stops = stops_to_metric(tables["stops"])
     rows, details = [], []
     cache: dict[tuple, tuple] = {}
+    main_params = load_parameters()
     for item in scenarios.get("scenarios", []):
         access, service_date = _access_params(
             item["served_threshold_m"], item.get("distance_boundary", "inclusive"),
@@ -238,7 +239,9 @@ def stage_exploratory(root: Path = ROOT, overwrite: bool = False, scenarios_path
         pop = population_summary(frame)
         ter = territorial_summary(frame)
         rows.append({
-            "status": STATUS_LABEL, "scenario_id": item["id"], "threshold_m": access.threshold_m,
+            "status": scenario_status(access.threshold_m, main_params)[0],
+            "approved_on": scenario_status(access.threshold_m, main_params)[1],
+            "scenario_id": item["id"], "threshold_m": access.threshold_m,
             "boundary": item.get("distance_boundary", "inclusive"),
             "population_in_served_sectors": pop["population_in_served_sectors"],
             "population_in_unserved_sectors": pop["population_in_unserved_sectors"],
@@ -249,7 +252,7 @@ def stage_exploratory(root: Path = ROOT, overwrite: bool = False, scenarios_path
         details.append({"scenario": item, "population_summary": pop, "territorial_summary": ter, "computation": info})
     out_dir.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(table_path, index=False)
-    write_json({"status": STATUS_LABEL, "details": details,
+    write_json({"status": "per_scenario", "scenario_status": {r["scenario_id"]: r["status"] for r in rows}, "details": details,
                 "provenance": run_metadata("exploratory", Path(root), inputs)}, json_path, overwrite=True)
     return [table_path, json_path]
 
