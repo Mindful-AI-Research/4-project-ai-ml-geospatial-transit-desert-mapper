@@ -288,7 +288,8 @@
 
 <br>
 
-### <p align="center"> <img src="https://github.com/user-attachments/assets/517fc573-7607-4c5d-82a7-38383cc0537d" />
+### <p align="center"> <img width="480" height="216" alt="eyes_fabiway_gradient" src="https://github.com/user-attachments/assets/956b58b0-6ecc-41a3-a933-a24f0f9f71cf" />
+
 
 
 <br><br>
