@@ -82,3 +82,12 @@ def test_exploratory_scenarios_are_separate_from_main_configuration():
     assert scenarios["status"] == "exploratory_not_approved"
     assert "scenarios" not in load_parameters()
     assert "scenarios" in scenarios
+
+
+def test_parallel_thresholds_shape_is_validated():
+    from transit_deserts.config import validate_value
+
+    assert validate_value("parallel_served_thresholds_m", [500, 800, 1000]) == [500, 800, 1000]
+    for bad in ([], [500, 500], [0], ["500"], 500):
+        with pytest.raises(ValueError):
+            validate_value("parallel_served_thresholds_m", bad)
