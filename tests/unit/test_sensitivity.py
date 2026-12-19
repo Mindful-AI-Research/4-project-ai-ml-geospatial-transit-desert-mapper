@@ -55,3 +55,24 @@ def test_rank_overlap_metrics():
 
 def test_rank_overlap_of_empty_lists_is_undefined():
     assert rank_overlap([], [])["jaccard"] is None
+
+
+def test_scenario_status_is_approved_only_for_approved_thresholds():
+    from transit_deserts.sensitivity import APPROVED_LABEL, scenario_status
+
+    params = {"parameters": {
+        "served_threshold_m": {"value": 400, "status": "approved", "approved_on": "2026-12-01"},
+        "parallel_served_thresholds_m": {"value": [500, 800], "status": "approved", "approved_on": "2026-12-18"},
+    }}
+    assert scenario_status(400.0, params) == (APPROVED_LABEL, "2026-12-01")
+    assert scenario_status(800, params) == (APPROVED_LABEL, "2026-12-18")
+    assert scenario_status(1000, params) == (STATUS_LABEL, None)
+
+
+def test_scenario_status_ignores_unapproved_parallel_thresholds():
+    from transit_deserts.sensitivity import scenario_status
+
+    params = {"parameters": {
+        "parallel_served_thresholds_m": {"value": [500], "status": "pending", "approved_on": None},
+    }}
+    assert scenario_status(500, params) == (STATUS_LABEL, None)
