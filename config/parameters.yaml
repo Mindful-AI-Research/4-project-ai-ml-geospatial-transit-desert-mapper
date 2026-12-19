@@ -1,5 +1,5 @@
 # Parameters approved by the author on 2026-12-01 (date recorded in the project deck).
-# Check each value before use. ranking_tie_breakers approved on 2026-12-17.
+# Check each value before use. ranking_tie_breakers and parallel_served_thresholds_m approved on 2026-12-19.
 schema_version: 1
 parameters:
   served_threshold_m:
@@ -49,4 +49,9 @@ parameters:
         - {column: dist_nearest_eligible_stop_m, ascending: false}
         - {column: CD_SETOR, ascending: true}
     status: approved
-    approved_on: "2026-12-17"
+    approved_on: "2026-12-19"
+  parallel_served_thresholds_m:
+    description: "Additional served thresholds (meters) approved to be reported in parallel with served_threshold_m, with the same window, frequency role and inclusive boundary. They do not replace served_threshold_m and do not feed the rankings. Reason (author): show how the result depends on the threshold, from about 144 thousand to about 10 thousand people in unserved sectors."
+    value: [500, 800, 1000]
+    status: approved
+    approved_on: "2026-12-19"
