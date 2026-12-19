@@ -1,5 +1,5 @@
-status,scenario_id,threshold_m,boundary,population_in_served_sectors,population_in_unserved_sectors,share_population_in_served_sectors,coverage_fraction_area_weighted,eligible_stops
-exploratory_not_approved,candidate_400,400.0,inclusive,11307881.0,144118.0,0.987415472180883,0.6549785713835854,22119
-exploratory_not_approved,candidate_500,500.0,inclusive,11380043.0,71956.0,0.9937167301533995,0.6881002561134452,22119
-exploratory_not_approved,candidate_800,800.0,inclusive,11433411.0,18588.0,0.9983768772595946,0.754954723420463,22119
-exploratory_not_approved,candidate_1000,1000.0,inclusive,11441484.0,10515.0,0.9990818196892962,0.785971064836741,22119
+status,approved_on,scenario_id,threshold_m,boundary,population_in_served_sectors,population_in_unserved_sectors,share_population_in_served_sectors,coverage_fraction_area_weighted,eligible_stops
+approved,2026-12-01,candidate_400,400.0,inclusive,11307881.0,144118.0,0.987415472180883,0.6549785713835854,22119
+approved,2026-12-19,candidate_500,500.0,inclusive,11380043.0,71956.0,0.9937167301533995,0.6881002561134452,22119
+approved,2026-12-19,candidate_800,800.0,inclusive,11433411.0,18588.0,0.9983768772595946,0.754954723420463,22119
+approved,2026-12-19,candidate_1000,1000.0,inclusive,11441484.0,10515.0,0.9990818196892962,0.785971064836741,22119
