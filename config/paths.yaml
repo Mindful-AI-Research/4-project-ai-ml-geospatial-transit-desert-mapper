@@ -15,4 +15,4 @@ reports:
   audit_dir: reports/audit
   metrics_dir: reports/metrics
   rankings_dir: reports/rankings
-  exploratory_dir: reports/exploratory
+  scenarios_dir: reports/threshold_scenarios
