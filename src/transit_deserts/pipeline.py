@@ -5,7 +5,7 @@ Stages and what blocks them:
 - ``metrics``: needs served_threshold_m, distance_boundary, service_window, frequency_role.
 - ``rankings``: needs metrics output; accessibility needs ranking_distance_basis and
   ranking_tie_breakers; the people ranking also needs uniform_distribution_hypothesis.
-- ``exploratory``: needs filled scenarios in config/scenarios_exploratory.yaml.
+- ``scenarios``: needs filled scenarios in config/threshold_scenarios.yaml.
 - ``map``: needs metrics output.
 Outputs are never overwritten unless ``overwrite`` is True.
 """
@@ -203,18 +203,18 @@ def stage_rankings(root: Path = ROOT, overwrite: bool = False, params_path: str 
     return written
 
 
-def stage_exploratory(root: Path = ROOT, overwrite: bool = False, scenarios_path: str | Path | None = None) -> list[Path]:
+def stage_scenarios(root: Path = ROOT, overwrite: bool = False, scenarios_path: str | Path | None = None) -> list[Path]:
     scenarios = load_scenarios(scenarios_path)
     paths = load_paths()
     common = scenarios.get("common", {})
     missing = [k for k in ("service_window", "frequency_role") if not common.get(k)]
     if missing:
         raise StageBlocked(
-            "Exploratory stage blocked: fill 'common' in config/scenarios_exploratory.yaml: " + ", ".join(missing)
+            "Scenarios stage blocked: fill 'common' in config/threshold_scenarios.yaml: " + ", ".join(missing)
         )
-    out_dir = _path(root, paths["reports"]["exploratory_dir"])
-    table_path = out_dir / "exploratory_scenarios.csv"
-    json_path = out_dir / "exploratory_scenarios.json"
+    out_dir = _path(root, paths["reports"]["scenarios_dir"])
+    table_path = out_dir / "threshold_scenarios.csv"
+    json_path = out_dir / "threshold_scenarios.json"
     _guard(table_path, overwrite)
     _guard(json_path, overwrite)
 
@@ -253,7 +253,7 @@ def stage_exploratory(root: Path = ROOT, overwrite: bool = False, scenarios_path
     out_dir.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(table_path, index=False)
     write_json({"status": "per_scenario", "scenario_status": {r["scenario_id"]: r["status"] for r in rows}, "details": details,
-                "provenance": run_metadata("exploratory", Path(root), inputs)}, json_path, overwrite=True)
+                "provenance": run_metadata("scenarios", Path(root), inputs)}, json_path, overwrite=True)
     return [table_path, json_path]
 
 

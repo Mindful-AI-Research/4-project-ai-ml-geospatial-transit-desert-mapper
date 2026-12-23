@@ -13,7 +13,7 @@ from pathlib import Path
 from .config import ROOT
 from .errors import ParameterNotApproved, SchemaError, StageBlocked
 
-STAGES = ("status", "audit", "metrics", "rankings", "exploratory", "map", "app-bundle")
+STAGES = ("status", "audit", "metrics", "rankings", "scenarios", "map", "app-bundle")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -45,8 +45,8 @@ def main(argv: list[str] | None = None) -> int:
             from .app_bundle import build_bundle
 
             written = build_bundle(args.root, None, args.overwrite, args.params)
-        elif args.stage == "exploratory":
-            written = pipeline.stage_exploratory(args.root, args.overwrite)
+        elif args.stage == "scenarios":
+            written = pipeline.stage_scenarios(args.root, args.overwrite)
         else:
             written = pipeline.stage_map(args.root, args.overwrite, args.lang, args.simplify_m)
     except (StageBlocked, ParameterNotApproved) as error:
