@@ -4,7 +4,7 @@ Rules (from the approved decisions):
 - No threshold, speed, service window, tie-break rule, frequency role or population hypothesis
   has a default value. A parameter is usable only when ``status: approved``, ``value`` is not
   null and ``approved_on`` is filled in ``config/parameters.yaml``.
-- Exploratory scenarios live in ``config/scenarios_exploratory.yaml`` and never feed the
+- Threshold scenarios live in ``config/threshold_scenarios.yaml`` and never feed the
   main configuration.
 """
 from __future__ import annotations
@@ -53,7 +53,7 @@ def load_paths(path: str | Path | None = None) -> dict[str, Any]:
 
 
 def load_scenarios(path: str | Path | None = None) -> dict[str, Any]:
-    return load_yaml(path or default_path("scenarios_exploratory.yaml"))
+    return load_yaml(path or default_path("threshold_scenarios.yaml"))
 
 
 def is_approved(entry: dict[str, Any] | None) -> bool:

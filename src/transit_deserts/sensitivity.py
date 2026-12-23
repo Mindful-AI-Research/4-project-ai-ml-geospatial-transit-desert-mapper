@@ -1,8 +1,8 @@
 """Sensitivity to the served threshold. A scenario is labelled approved only when its threshold is
-approved in ``config/parameters.yaml``; every other threshold stays exploratory and not approved.
+approved in ``config/parameters.yaml``; every other threshold is labelled not approved.
 
 Nothing here selects a threshold. Candidate thresholds come from
-``config/scenarios_exploratory.yaml``. Minutes are never computed here.
+``config/threshold_scenarios.yaml``. Minutes are never computed here.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import pandas as pd
 
 from .spatial import is_served
 
-STATUS_LABEL = "exploratory_not_approved"
+STATUS_LABEL = "not_approved"
 APPROVED_LABEL = "approved"
 
 
@@ -20,7 +20,7 @@ def scenario_status(threshold_m: float, params: dict[str, Any]) -> tuple[str, st
     """Return (status, approved_on) of a scenario threshold.
 
     A threshold is ``approved`` only when it equals the approved ``served_threshold_m`` or is in
-    the approved ``parallel_served_thresholds_m``. Any other value stays exploratory.
+    the approved ``parallel_served_thresholds_m``. Any other value is labelled not approved.
     """
     entries = params.get("parameters", {})
     for name in ("served_threshold_m", "parallel_served_thresholds_m"):
