@@ -90,7 +90,7 @@ Original values are preserved; there is no imputation. The meaning of a zero (no
 Rankings (approved): eligibility `v0001` > 0, with no additional cutoff in the initial version; the sector population appears beside the access indicator; two separate rankings with no weights.
 - Worst-accessibility ranking: largest distance from the representative point to the nearest eligible stop.
 - Ranking by most estimated people affected: largest estimates of underserved people (R4); it exists only if the hypothesis of section 7 is approved.
-- No additional small-population cutoff is part of the method. It would be considered only if the author asks for it explicitly; sensitivity may be viewed as an exploratory diagnostic without changing the approved eligibility.
+- No additional small-population cutoff is part of the method. It would be considered only if the author asks for it explicitly; sensitivity may be viewed as an sensitivity diagnostic without changing the approved eligibility.
 - Tie-breakers (PROPOSAL, to be defined before running the rankings): in the accessibility ranking, distance descending, then `v0001` descending, then `CD_SETOR` ascending; in the people-affected ranking, estimate descending, then distance descending, then `CD_SETOR` ascending. Report the top ten of each ranking and the ties at the boundary.
 
 ## 9. Geometries
@@ -124,5 +124,5 @@ A stop is not a service; GTFS is scheduled supply, not observed operation; a str
 1. Author: approve (or change) threshold, speed, service window, radial distance as the basis, the uniform hypothesis and the tie-breakers.
 2. Author: decide the treatment of the 3 invalid geometries (specific authorisation needed) and send the IBGE primary total (table, version and reference date).
 3. Author: confirm with the professor the unverified requirements of section 2.
-4. Implementation: the code in `src/transit_deserts` already implements A, B, the two rankings, audit and exploratory sensitivity, but every dependent step stays blocked until the matching parameter is approved in `config/parameters.yaml`.
+4. Implementation: the code in `src/transit_deserts` already implements A, B, the two rankings, audit and sensitivity analysis, but every dependent step stays blocked until the matching parameter is approved in `config/parameters.yaml`.
 5. English mirror: this file (suffix convention; no emoji language folders are created).
