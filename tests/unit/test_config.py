@@ -77,9 +77,9 @@ def test_repository_parameters_file_is_consistent():
     assert set(parameter_status(load_parameters()).values()) <= {"approved", "pending"}
 
 
-def test_exploratory_scenarios_are_separate_from_main_configuration():
+def test_threshold_scenarios_are_separate_from_main_configuration():
     scenarios = load_scenarios()
-    assert scenarios["status"] == "exploratory_not_approved"
+    assert scenarios["status"] == "per_scenario"
     assert "scenarios" not in load_parameters()
     assert "scenarios" in scenarios
 

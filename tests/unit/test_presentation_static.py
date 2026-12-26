@@ -70,8 +70,8 @@ def test_no_forbidden_embeds_or_services(name):
 @pytest.mark.parametrize("name", DECKS)
 def test_banned_wording_is_absent(name):
     text = visible_text(load(name)).lower()
-    for word in ("exploratory", "exploratório", "exploratorio", "read-only", "viewer", "somente leitura", "visualizador"):
-        assert word not in text, word
+    for pattern in (r"exploratory", r"explorat[óo]rio", r"read-only", r"\bviewer\b", r"somente leitura", r"visualizador"):
+        assert not re.search(pattern, text), pattern
 
 
 @pytest.mark.parametrize("name", DECKS)

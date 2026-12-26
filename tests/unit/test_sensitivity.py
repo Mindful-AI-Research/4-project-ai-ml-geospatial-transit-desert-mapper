@@ -1,4 +1,4 @@
-"""Exploratory sensitivity: labelled, never selects a threshold, never produces minutes."""
+"""Threshold sensitivity: labelled, never selects a threshold, never produces minutes."""
 from __future__ import annotations
 
 import numpy as np
@@ -14,9 +14,9 @@ def frame() -> pd.DataFrame:
     })
 
 
-def test_every_row_is_labelled_exploratory_not_approved():
+def test_every_row_is_labelled_not_approved():
     table = served_share_by_threshold(frame(), [400.0, 800.0], inclusive=True)
-    assert set(table["status"]) == {STATUS_LABEL} == {"exploratory_not_approved"}
+    assert set(table["status"]) == {STATUS_LABEL} == {"not_approved"}
 
 
 def test_only_positive_population_sectors_are_evaluated():
