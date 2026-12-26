@@ -12,7 +12,7 @@ People deciding where to live, work or advocate for service have no easy way to 
 |---|---|---|
 | Student or researcher | Reproducible, documented numbers | Pipeline, audit, provenance, methodology |
 | Community or public-interest group | A map and two clear rankings to discuss | Offline map; rankings once parameters are approved |
-| Teacher or reviewer | Evidence of rigour | Approval gate, tests (written), governance notes |
+| Teacher or reviewer | Evidence of rigour | Approval gate, tests (129 passed, 2026-12-18), governance notes |
 
 Whether these personas match real users: Desconhecido nos materiais fornecidos. Needed: interviews or feedback, not yet planned.
 
@@ -22,7 +22,7 @@ Honest numbers: results appear only with parameters the author approved; every l
 
 ## Scope of the prototype (today)
 
-The app is now a separate repository, [FabiWay](https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app): a read-only Streamlit viewer (English default, Portuguese mirror) of the `app-bundle` output: status of parameters, method, data audit, rankings, a link to the offline map, governance. It computes nothing and calls no external service.
+The app is now a separate repository, [FabiWay](https://github.com/Mindful-AI-Research/5-project-ai-ml-geospatial-FabiWay-app): a Streamlit app (English default, Portuguese mirror) that reads the `app-bundle` output: status of parameters, method, data audit, rankings, a link to the offline map, governance. It computes nothing and calls no external service.
 
 ## Not in scope
 
