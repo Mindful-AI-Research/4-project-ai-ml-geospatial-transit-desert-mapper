@@ -26,7 +26,7 @@ Distance threshold (candidates 400/500/800/1,000 m) and inclusive/exclusive boun
 
 ## 5. How the code protects the decisions
 
-`config/parameters.yaml`: a parameter is usable only with `status: approved`, a non-null `value` and `approved_on`. Anything else raises a block that stops only the dependent step (exit code 2). Exploratory scenarios live in `config/scenarios_exploratory.yaml` and are labelled `exploratory_not_approved`; they never change the main config. Tests exist for each rule (written, not run).
+`config/parameters.yaml`: a parameter is usable only with `status: approved`, a non-null `value` and `approved_on`. Anything else raises a block that stops only the dependent step (exit code 2). Threshold scenarios live in `config/threshold_scenarios.yaml` and are labelled `not_approved`; they never change the main config. Tests exist for each rule (written, not run).
 
 ## 6. What was and was not done (2026-11-23)
 
