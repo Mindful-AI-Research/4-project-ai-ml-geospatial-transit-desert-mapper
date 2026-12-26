@@ -1,46 +1,45 @@
 # Test and execution status
 
-Portuguese mirror: [`test-status.pt-BR.md`](test-status.pt-BR.md). Written 2026-11-23. This file separates what exists from what happened. **No test was executed.**
+Portuguese mirror: [`test-status.pt-BR.md`](test-status.pt-BR.md). Updated 2026-12-18. This file separates what was run from what was not.
+
+## Latest verified run
+
+| Item | Result |
+|---|---|
+| Date | 2026-12-18, after the patch that approves 500, 800 and 1,000 m (126 passed before the patch) |
+| Command | `PYTHONPATH=src python -m pytest -q --ignore=tests/unit/test_presentation_static.py` |
+| Result | **129 passed, 5 skipped** |
+| Unit (`tests/unit`) | 117 passed |
+| Integration (`tests/integration`) | 12 passed |
+| Real data (`tests/real_data`) | 5 skipped when the real layer is absent in the environment; they run on the author's machine |
+| Environment | Python 3.12, copy of the repository at commit `df0b8e8` plus the patch |
+
+The count is the one reproduced by Claude in a clean copy of the repository. The author's own runs are recorded in `reports/tests/` when saved there.
+
+## Known limits
+
+| Limit | Why it matters | Action |
+|---|---|---|
+| `tests/unit/test_presentation_static.py` fails at collection: it reads `presentation/index.html`, which no longer exists | Without `--ignore`, `pytest` stops with an error | Rewrite it for the current decks or remove it |
+| `.github/workflows/tests.yml` prepared, **not yet run on GitHub** | CI status is unknown until the first run | Push, open the Actions tab, record the result here |
+| Notebooks 00 to 05 executed by the author in Google Colab | Outputs live in `notebooks_outputs/` | Keep them next to the notebooks |
 
 ## Vocabulary
 
 | Word | Means here |
 |---|---|
 | Written | The file exists |
-| Reviewed | Read again by a person or by the author of this package |
-| Collected | `pytest` listed the tests without errors. **Not done** |
-| Executed | `pytest` ran them. **Not done** |
-| Passed / failed / skipped | Results of an execution. **None exist** |
+| Executed | `pytest` ran it |
+| Passed / failed / skipped | Results of an execution, with date and command |
 
-## What was actually done (2026-11-23, review environment, not the author's Mac)
+## How to run
 
-| Check | Result | What it proves | What it does not prove |
-|---|---|---|---|
-| `ruff check --select F,E9` on `src`, `tests`, `app` | No findings | No syntax errors, undefined names or unused imports | That any test passes or that logic is right |
-| Python `ast.parse` on every test file | Parsed | Syntax | Anything about behaviour |
-| JSON parse of the 3 notebooks | Valid; no outputs | Structure | That cells run |
-| YAML/JSON parse of `config/*.yaml`, workflow, devcontainer | Parsed | Structure | That GitHub accepts the workflow |
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+PYTHONPATH=src python -m pytest -q --ignore=tests/unit/test_presentation_static.py
+```
 
-Static inspection is not a browser run or a test run.
+A failing test is information, not a verdict on the method. Fix the test or the code; never weaken a rule (approval gate, missing ≠ zero, no score column, no minutes).
 
-## Not done
-
-Installing dependencies; `pytest` (collection or execution); running the pipeline, the notebooks, the app, or `prepare_ibge.py`; opening the HTML files in a browser; GitHub Actions run.
-
-## Test inventory (written)
-
-| Folder | Files | Data |
-|---|---|---|
-| `tests/unit/` | `test_config`, `test_validation`, `test_gtfs`, `test_spatial`, `test_metrics`, `test_rankings`, `test_audit`, `test_sensitivity`, `test_app_bundle`, `test_presentation_static` | Small synthetic fixtures (`SYN_*` ids) |
-| `tests/integration/` | `test_pipeline_synthetic` | Synthetic GeoPackage and GTFS zip in a temporary folder |
-| `tests/real_data/` | `test_real_sectors` | Real layer; skips if absent; compares with the recorded figures (27,301 sectors; sum 11,451,999; 412 zeros as 373/1/32/6; 3 invalid ids) |
-
-The 16 tests of the earlier kit were **not** brought over: they encoded a minimum population, a combined score and a single region, which contradict approved decisions.
-
-## Expect on the first real run
-
-Tests were written without being run, so some may fail for reasons of detail (a pandas version behaviour, a message text). A failure is information, not a verdict on the method. Fix the test or the code, not by weakening a rule (approval gate, missing ≠ zero, no score column, no minutes).
-
-## How to run (on the Mac)
-
-See [`mac-guide.md`](mac-guide.md), steps 5 and 6.
+Analytical result based on open data, subject to error; does not measure service quality nor replace field assessment.

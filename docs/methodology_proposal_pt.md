@@ -89,7 +89,7 @@ Os valores originais são preservados; não há imputação. O significado de um
 Rankings (aprovado): elegibilidade `v0001` > 0, sem corte adicional na versão inicial; a população do setor aparece ao lado do indicador de acesso; dois rankings separados e sem pesos.
 - Ranking por pior acessibilidade: maior distância do ponto representativo até a parada elegível mais próxima.
 - Ranking por maior número estimado de pessoas afetadas: maiores estimativas de pessoas desassistidas (R4); existe somente se a hipótese da seção 7 for aprovada.
-- Nenhum corte adicional por população pequena faz parte do método. Ele só será considerado se a autora pedir explicitamente; a sensibilidade pode ser vista como diagnóstico exploratório, sem alterar a elegibilidade aprovada.
+- Nenhum corte adicional por população pequena faz parte do método. Ele só será considerado se a autora pedir explicitamente; a sensibilidade pode ser vista como diagnóstico de sensibilidade, sem alterar a elegibilidade aprovada.
 - Desempates (PROPOSTA, a definir antes de executar os rankings): no ranking por acessibilidade, distância decrescente, depois `v0001` decrescente, depois `CD_SETOR` crescente; no ranking por pessoas afetadas, estimativa decrescente, depois distância decrescente, depois `CD_SETOR` crescente. Reportar os dez primeiros de cada ranking e os empates na fronteira.
 
 ## 9. Geometrias

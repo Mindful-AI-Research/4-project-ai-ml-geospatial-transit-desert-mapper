@@ -1,46 +1,45 @@
-# Estado de testes e execução
+# Situação dos testes e da execução
 
-Espelho em inglês: [`test-status.md`](test-status.md) (original). Escrito em 2026-11-23. Este arquivo separa o que existe do que aconteceu. **Nenhum teste foi executado.**
+Espelho em inglês: [`test-status.md`](test-status.md). Atualizado em 18/12/2026. Este arquivo separa o que foi executado do que não foi.
+
+## Última execução verificada
+
+| Item | Resultado |
+|---|---|
+| Data | 18/12/2026, depois do patch que aprova 500, 800 e 1.000 m (126 aprovados antes do patch) |
+| Comando | `PYTHONPATH=src python -m pytest -q --ignore=tests/unit/test_presentation_static.py` |
+| Resultado | **129 aprovados, 5 pulados** |
+| Unitários (`tests/unit`) | 117 aprovados |
+| Integração (`tests/integration`) | 12 aprovados |
+| Dados reais (`tests/real_data`) | 5 pulados quando a camada real não está no ambiente; rodam na máquina da autora |
+| Ambiente | Python 3.12, cópia do repositório no commit `df0b8e8` mais o patch |
+
+A contagem é a reproduzida pelo Claude numa cópia limpa do repositório. As execuções da própria autora ficam em `reports/tests/` quando salvas ali.
+
+## Limites conhecidos
+
+| Limite | Por que importa | Ação |
+|---|---|---|
+| `tests/unit/test_presentation_static.py` falha na coleta: lê `presentation/index.html`, que não existe mais | Sem `--ignore`, o `pytest` para com erro | Reescrever para os decks atuais ou remover |
+| `.github/workflows/tests.yml` preparado, **ainda não executado no GitHub** | O status do CI é desconhecido até a primeira execução | Fazer o push, abrir a aba Actions e registrar o resultado aqui |
+| Notebooks 00 a 05 executados pela autora no Google Colab | As saídas ficam em `notebooks_outputs/` | Manter junto dos notebooks |
 
 ## Vocabulário
 
 | Palavra | Significa aqui |
 |---|---|
 | Escrito | O arquivo existe |
-| Revisado | Lido de novo por uma pessoa ou pelo autor deste pacote |
-| Coletado | O `pytest` listou os testes sem erros. **Não feito** |
-| Executado | O `pytest` rodou os testes. **Não feito** |
-| Aprovado / reprovado / pulado | Resultados de uma execução. **Não existem** |
+| Executado | O `pytest` rodou |
+| Aprovado / reprovado / pulado | Resultados de uma execução, com data e comando |
 
-## O que foi de fato feito (2026-11-23, ambiente de revisão, não o Mac da autora)
+## Como rodar
 
-| Verificação | Resultado | O que prova | O que não prova |
-|---|---|---|---|
-| `ruff check --select F,E9` em `src`, `tests`, `app` | Nenhum achado | Sem erros de sintaxe, nomes indefinidos ou imports não usados | Que algum teste passe ou que a lógica esteja certa |
-| `ast.parse` do Python em todos os arquivos de teste | Analisados | Sintaxe | Nada sobre comportamento |
-| Leitura JSON dos 3 notebooks | Válidos; sem saídas | Estrutura | Que as células rodem |
-| Leitura YAML/JSON de `config/*.yaml`, workflow, devcontainer | Analisados | Estrutura | Que o GitHub aceite o workflow |
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+PYTHONPATH=src python -m pytest -q --ignore=tests/unit/test_presentation_static.py
+```
 
-Inspeção estática não é execução em navegador nem execução de testes.
+Um teste que falha é informação, não veredito sobre o método. Corrija o teste ou o código; nunca enfraqueça uma regra (portão de aprovação, ausente ≠ zero, sem coluna de nota, sem minutos).
 
-## Não feito
-
-Instalar dependências; `pytest` (coleta ou execução); executar o pipeline, os notebooks, o app ou o `prepare_ibge.py`; abrir os HTML em navegador; execução do GitHub Actions.
-
-## Inventário dos testes (escritos)
-
-| Pasta | Arquivos | Dados |
-|---|---|---|
-| `tests/unit/` | `test_config`, `test_validation`, `test_gtfs`, `test_spatial`, `test_metrics`, `test_rankings`, `test_audit`, `test_sensitivity`, `test_app_bundle`, `test_presentation_static` | Fixtures sintéticas pequenas (ids `SYN_*`) |
-| `tests/integration/` | `test_pipeline_synthetic` | GeoPackage e zip GTFS sintéticos em pasta temporária |
-| `tests/real_data/` | `test_real_sectors` | Camada real; pula se ausente; compara com os valores registrados (27.301 setores; soma 11.451.999; 412 zeros como 373/1/32/6; 3 ids inválidos) |
-
-Os 16 testes do kit anterior **não** foram trazidos: codificavam população mínima, pontuação combinada e região única, o que contradiz decisões aprovadas.
-
-## O que esperar na primeira execução real
-
-Os testes foram escritos sem serem rodados, então alguns podem falhar por detalhes (comportamento de uma versão do pandas, texto de uma mensagem). Uma falha é informação, não um veredito sobre o método. Corrija o teste ou o código, nunca enfraquecendo uma regra (portão de aprovação, ausente ≠ zero, nenhuma coluna de pontuação, nenhum minuto).
-
-## Como executar (no Mac)
-
-Veja [`mac-guide.pt-BR.md`](mac-guide.pt-BR.md), passos 5 e 6.
+Resultado de análise baseada em dados abertos, sujeito a erros; não mede a qualidade do serviço de transporte nem substitui avaliação de campo.
