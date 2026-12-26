@@ -228,7 +228,7 @@ Whether a zero means no residents, not collected or suppressed is NOT documented
 | Municipal sum of `v0001` | 11,451,999. A secondary source, the municipal health bulletin "Boletim Censo Demográfico 2022 n. 01" (Prefeitura de São Paulo, published November 2024), reports 11.451.999 residents for the municipality in 2022 and cites only "Censo Demográfico 2022, IBGE". Equal values. Limits: this is not an IBGE primary page (the IBGE "cidades e estados" page could not be opened from this environment); neither the IBGE release version nor the census reference date is stated in that source. A comparison with the IBGE primary table, identifying its release and date, is still pending |
 | Geometry | Non-empty: 27,301 of 27,301 (0 empty or null). Validity was tested with Shapely `is_valid` on the source geometries: 27,298 valid and 3 invalid, all "Ring Self-intersection" (sectors `355030842000772`, `355030857000168`, `355030858000491`). No repair was applied. All geometries are `Polygon` |
 
-#### Prepared subset (prepared in the review environment, NOT applied to the repository)
+#### Prepared subset (prepared and run in the review environment; local Mac reproduction pending; versioned only if the owner commits it)
 
 Script `src/data/prepare_ibge.py` filters `CD_MUN` = `3550308` (27,301 sectors), keeps all 36 original attribute columns and the geometry,
 reprojects from EPSG:4674 to EPSG:31983 and writes `data/processed/ibge_sectors_sao_paulo_epsg31983.gpkg` and
