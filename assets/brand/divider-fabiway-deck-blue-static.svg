@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="6" viewBox="0 0 880 6" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#312E81"/><stop offset=".25" stop-color="#3730A3"/><stop offset=".55" stop-color="#3B5BDB"/><stop offset=".8" stop-color="#3B82F6"/><stop offset="1" stop-color="#38A3F8"/></linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-4" width="920" height="14"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <rect x="0" y="2.2" width="880" height="1.6" rx=".8" fill="url(#night)" filter="url(#glow)" opacity=".18"/>
+  <rect x="0" y="2.4" width="880" height="1.2" rx=".6" fill="url(#night)"/>
+</svg>

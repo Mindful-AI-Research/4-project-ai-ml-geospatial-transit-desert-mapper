@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="6" viewBox="0 0 880 6" role="presentation" aria-hidden="true">
+  <defs>
+    <!-- Gradiente da marca; reflect + translate de 1760px = loop perfeito, sem emenda -->
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0" spreadMethod="reflect">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#c6f432"/>
+      <animateTransform attributeName="gradientTransform" type="translate"
+        values="0 0; 1760 0" dur="9s" begin="-4s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Pontas se dissolvem suavemente -->
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.88" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Revelação: abre do centro para as pontas -->
+    <mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="6">
+      <rect y="0" height="6" fill="url(#edge)" x="440" width="0">
+        <animate attributeName="x" from="440" to="0" dur="1.8s" begin="0s" fill="freeze"
+          calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+        <animate attributeName="width" from="0" to="880" dur="1.8s" begin="0s" fill="freeze"
+          calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+      </rect>
+    </mask>
+
+    <!-- Rastro do cometa: cauda longa, cabeça brilhante -->
+    <linearGradient id="comet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.65" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.93" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-4" width="920" height="14">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <filter id="glowSoft" filterUnits="userSpaceOnUse" x="-20" y="-4" width="920" height="14">
+      <feGaussianBlur stdDeviation="0.9"/>
+    </filter>
+  </defs>
+
+  <g mask="url(#reveal)">
+    <!-- Halo suave, respira junto com a linha -->
+    <rect x="0" y="2.2" width="880" height="1.6" rx="0.8" fill="url(#flow)" filter="url(#glow)" opacity="0.4">
+      <animate attributeName="opacity" values="0.25;0.5;0.25" dur="4.5s" repeatCount="indefinite"
+        calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>
+    </rect>
+
+    <!-- Linha fina (1.2px, antes 2px) -->
+    <rect x="0" y="2.4" width="880" height="1.2" rx="0.6" fill="url(#flow)"/>
+
+    <!-- Cometa de luz percorrendo a linha, com pausa entre passagens -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="-260 0; 880 0; 880 0" keyTimes="0;0.62;1" dur="5.5s" begin="0.4s"
+        repeatCount="indefinite" calcMode="spline" keySplines="0.6 0 0.25 1;0 0 1 1"/>
+      <rect x="0" y="2.1" width="260" height="1.8" rx="0.9" fill="url(#comet)" filter="url(#glowSoft)" opacity="0.9"/>
+      <rect x="0" y="2.45" width="260" height="1.1" rx="0.55" fill="url(#comet)"/>
+    </g>
+  </g>
+</svg>
