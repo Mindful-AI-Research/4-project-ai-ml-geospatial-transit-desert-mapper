@@ -149,14 +149,14 @@ def test_metrics_is_blocked_when_parameters_are_pending(repo, capsys):
     assert not (repo / "data" / "processed" / "sector_metrics.csv").exists()
 
 
-def test_exploratory_stage_is_blocked_until_common_settings_are_filled(repo):
+def test_scenarios_stage_is_blocked_until_common_settings_are_filled(repo):
     import pytest
     from transit_deserts import pipeline
 
     empty = repo / "scenarios_empty.yaml"
     empty.write_text("common: {}\nscenarios: []\n", encoding="utf-8")
     with pytest.raises(pipeline.StageBlocked) as info:
-        pipeline.stage_exploratory(repo, False, empty)
+        pipeline.stage_scenarios(repo, False, empty)
     assert "service_window" in str(info.value)
 
 
