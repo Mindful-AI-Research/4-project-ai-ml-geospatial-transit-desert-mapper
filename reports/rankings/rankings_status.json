@@ -52,9 +52,9 @@
   },
   "provenance": {
     "stage": "rankings",
-    "generated_at_utc": "2026-12-19T02:29:43+00:00",
+    "generated_at_utc": "2026-12-26T00:30:38+00:00",
     "code_version": "0.1.0",
-    "git_commit": "90bd25a3391fe03f7ddad097f338e1d131f69b54",
+    "git_commit": "8ed269c8ef19cb6a1e9e8145f211719ebb07542e",
     "python": "3.13.18",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "packages": {
