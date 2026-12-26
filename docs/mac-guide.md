@@ -108,7 +108,7 @@ Creates: `reports/audit/sector_audit.json`, `reports/audit/zero_population_secto
 
 ## Part D: blocked by methodological decisions
 
-**Step 13. Metrics, rankings, map, exploratory scenarios.** These stop with `BLOCKED` until you approve parameters in `config/parameters.yaml`. Each parameter has `value`, `status` and `approved_on`: set all three only when you have decided and written the reason. Needed: `served_threshold_m`, `distance_boundary`, `service_window`, `frequency_role` (metrics); `ranking_distance_basis`, `ranking_tie_breakers` (accessibility ranking); plus `uniform_distribution_hypothesis` (people ranking). Without `walking_speed_kmh` no minutes are computed, by design. Then:
+**Step 13. Metrics, rankings, map, threshold scenarios.** These stop with `BLOCKED` until you approve parameters in `config/parameters.yaml`. Each parameter has `value`, `status` and `approved_on`: set all three only when you have decided and written the reason. Needed: `served_threshold_m`, `distance_boundary`, `service_window`, `frequency_role` (metrics); `ranking_distance_basis`, `ranking_tie_breakers` (accessibility ranking); plus `uniform_distribution_hypothesis` (people ranking). Without `walking_speed_kmh` no minutes are computed, by design. Then:
 ```bash
 python -m transit_deserts metrics
 python -m transit_deserts rankings
