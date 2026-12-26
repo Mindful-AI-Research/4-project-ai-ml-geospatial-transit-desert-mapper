@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="6" viewBox="0 0 880 6" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="0.55" stop-color="#38bdf8"/><stop offset="1" stop-color="#c6f432"/></linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.12" stop-color="#fff"/><stop offset="0.88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="6"><rect width="880" height="6" fill="url(#edge)"/></mask>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-4" width="920" height="14"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <g mask="url(#m)"><rect x="0" y="2.2" width="880" height="1.6" rx="0.8" fill="url(#flow)" filter="url(#glow)" opacity="0.35"/><rect x="0" y="2.4" width="880" height="1.2" rx="0.6" fill="url(#flow)"/></g>
+</svg>
