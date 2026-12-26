@@ -26,7 +26,7 @@ Limiar de distância (candidatos 400/500/800/1.000 m) e fronteira inclusiva/excl
 
 ## 5. Como o código protege as decisões
 
-`config/parameters.yaml`: um parâmetro só é usável com `status: approved`, `value` não nulo e `approved_on`. Qualquer outra coisa gera um bloqueio que para só a etapa dependente (código de saída 2). Os cenários exploratórios ficam em `config/scenarios_exploratory.yaml` e são rotulados `exploratory_not_approved`; nunca alteram a configuração principal. Há testes para cada regra (escritos, não executados).
+`config/parameters.yaml`: um parâmetro só é usável com `status: approved`, `value` não nulo e `approved_on`. Qualquer outra coisa gera um bloqueio que para só a etapa dependente (código de saída 2). Os cenários de limiar ficam em `config/threshold_scenarios.yaml` e são rotulados `not_approved`; nunca alteram a configuração principal. Há testes para cada regra (escritos, não executados).
 
 ## 6. O que foi e o que não foi feito (2026-11-23)
 
